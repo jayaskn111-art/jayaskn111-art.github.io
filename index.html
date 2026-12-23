@@ -149,29 +149,20 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 <label><input type="radio" name="pen" id="pen_gpf" value="gpf"> GPF (पुरानी पेंशन)</label>
 </div>
 <div id="probBox" hidden class="card" style="margin-top:12px">
-<b>नई नियुक्ति: परिवीक्षा का वेतन (स्टाइपेंड)</b>
-<div class="grid" style="margin-top:8px">
-<label>पद के वेतनमान का न्यूनतम (पूरा 100%)<small>नियुक्ति आदेश या वेतन पर्ची में देखें</small><input id="q_pmin" type="number" inputmode="numeric" min="0"></label>
-<label class="chk"><input type="checkbox" id="q_pda"> स्टाइपेंड पर महंगाई भत्ता और HRA भी मिलते हैं (पर्ची देखें)</label>
+<b>नई नियुक्ति: पर्ची में जो वेतन मिला वही भरें</b>
+<div class="grid" style="margin-top:10px" id="pbA"></div>
+<p class="note" id="pb_h" style="margin:6px 0 0"></p>
+<div class="grid" style="margin-top:12px">
+<label>क्या उसके बाद मूल वेतन बढ़ा?<small>आदेश के बाद जिस महीने की पर्ची में बढ़ा हुआ आया</small><select id="q_s1"></select></label>
+<label id="l_v1" hidden>बढ़ने के बाद मूल वेतन<small>पर्ची से</small><input id="q_v1" type="number" inputmode="numeric" min="0"></label>
+<label id="l_s2" hidden>क्या उसके बाद फिर बढ़ा?<small>दूसरी बढ़ोतरी या वेतन वृद्धि</small><select id="q_s2"></select></label>
+<label id="l_v2" hidden>दूसरी बार बढ़ने के बाद मूल वेतन<small>पर्ची से</small><input id="q_v2" type="number" inputmode="numeric" min="0"></label>
+<label class="chk"><input type="checkbox" id="q_pda"> पर्ची में महंगाई भत्ता (DA) और HRA भी जुड़ा है (न हो तो टिक हटा दें)</label>
 </div>
-<div class="note" id="st_0" style="color:var(--ink);margin-top:12px"></div>
-<div id="stR_1" hidden style="margin-top:14px"><p class="note" id="st_1" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s1" aria-label="दूसरे वर्ष की दर का आदेश"></select><p class="note" id="st_1n" style="margin:6px 0 0"></p></div>
-<div id="stR_2" hidden style="margin-top:14px"><p class="note" id="st_2" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s2" aria-label="तीसरे वर्ष की दर का आदेश"></select><p class="note" id="st_2n" style="margin:6px 0 0"></p></div>
-<div id="stR_3" hidden style="margin-top:14px"><p class="note" id="st_3" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s3" aria-label="परिवीक्षा समाप्ति आदेश और पूरा वेतन"></select><p class="note" id="st_3n" style="margin:6px 0 0"></p></div>
-<details style="margin-top:10px"><summary>दर अलग हो तो बदलें</summary>
-<div class="grid">
-<label>पहले वर्ष %<input id="q_p1" type="number" inputmode="decimal" min="0" max="100"></label>
-<label>दूसरे वर्ष %<input id="q_p2" type="number" inputmode="decimal" min="0" max="100"></label>
-<label>तीसरे वर्ष %<input id="q_p3" type="number" inputmode="decimal" min="0" max="100"></label>
-<label>कोर्ट/शासन आदेश से पूरा 100% किस महीने से<small>परिवीक्षा के बीच में ही पूरा वेतन मिलने लगा हो तो</small><select id="q_full"></select></label>
-<label class="chk"><input type="checkbox" id="q_nostip"> मुझे शुरू से पूरा 100% वेतन मिला (स्टाइपेंड नहीं)</label>
+<p class="note">बढ़ोतरी का पिछला बकाया मिला हो तो नीचे "वेतन / क्रमोन्नति एरियर" में भरें। हाईकोर्ट ने 70/80/90% वाला नियम रद्द किया है, पर बढ़ा वेतन विभाग के आदेश के बाद ही पर्ची में आता है; इसलिए प्रतिशत नहीं, पर्ची का वेतन भरें।</p>
 </div>
-</details>
-<p class="note" style="color:var(--ink)">100% वेतन शुरू होने के बाद की वेतन वृद्धि अपने आप नहीं जुड़ती। मिली हो तो नीचे "और जानकारी" की महीनेवार तालिका में मूल वेतन बदल दें।</p>
-<p class="note">यह हिस्सा सिर्फ 1 जनवरी 2023 या उसके बाद नियुक्त शिक्षकों के लिए खुलता है। नियम: सामान्य प्रशासन विभाग परिपत्र 12.12.2019 (राजपत्र 22.02.2020) से सीधी भर्ती वालों को पहले वर्ष 70%, दूसरे 80%, तीसरे 90% (वेतनमान के न्यूनतम का), फिर 100%। हाईकोर्ट ने इसे रद्द किया है (WA 1498/2024, 28.04.2025)। जितना वेतन सच में मिला वही भरें; बाद में मिला अंतर "वेतन / क्रमोन्नति एरियर" में जोड़ें।</p>
-</div>
-<div class="grid" style="margin-top:14px">
-<label>मूल वेतन (मार्च 2026 का)<input id="q_b1" type="number" inputmode="numeric" min="0"></label>
+<div class="grid" style="margin-top:14px" id="pbB">
+<label id="l_b1"><span id="b1t">मूल वेतन (मार्च 2026 का)</span><small id="b1h" hidden></small><input id="q_b1" type="number" inputmode="numeric" min="0"></label>
 <label>महंगाई भत्ता (DA) एरियर<small>इस वर्ष मिला कुल, न मिला हो तो 0</small><input id="d_arr" type="number" inputmode="numeric" min="0"></label>
 <label>वेतन / क्रमोन्नति एरियर<small>इस वर्ष मिला कुल, न मिला हो तो 0</small><input id="d_arrK" type="number" inputmode="numeric" min="0"></label>
 <label>अब तक कटा आयकर TDS<small>न कटा हो तो 0</small><input id="d_tds" type="number" inputmode="numeric" min="0"></label>
@@ -190,8 +181,8 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 <p class="note" id="autoLine"></p>
 <details id="adv"><summary>और जानकारी: वेतन वृद्धि, DA, HRA, महीनेवार तालिका</summary>
 <div class="grid">
-<label>वेतन वृद्धि के बाद मूल वेतन<small>खाली छोड़ें तो 3% जोड़कर निकटतम 100 तक</small><input id="q_b2" type="number" inputmode="numeric" min="0"></label>
-<label>वेतन वृद्धि किस महीने से<select id="q_bm"></select></label>
+<label id="l_b2">वेतन वृद्धि के बाद मूल वेतन<small>खाली छोड़ें तो 3% जोड़कर निकटतम 100 तक</small><input id="q_b2" type="number" inputmode="numeric" min="0"></label>
+<label id="l_bm">वेतन वृद्धि किस महीने से<select id="q_bm"></select></label>
 <label>DA % (मार्च 2026)<input id="q_d1" type="number" inputmode="decimal" min="0" step="any"></label>
 <label>नया DA %<input id="q_d2" type="number" inputmode="decimal" min="0" step="any"></label>
 <label>नया DA किस महीने से<select id="q_dm"></select></label>
@@ -292,9 +283,9 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 const MON=['मार्च 2026','अप्रैल 2026','मई 2026','जून 2026','जुलाई 2026','अगस्त 2026','सितंबर 2026','अक्टूबर 2026','नवंबर 2026','दिसंबर 2026','जनवरी 2027','फरवरी 2027'];
 const KEY='aaykar_saathi_2627_v3';
 const P=['p_name','p_post','p_uid','p_office','p_ddo','p_jsk','p_pan','p_pran','p_aad','p_age','p_code','p_mob','p_place','p_tan','p_bank','p_ifsc'];
-const Q=['q_ko','q_nostip','q_s1','q_s2','q_s3','q_join','q_pmin','q_p1','q_p2','q_p3','q_full','q_pda','q_b1','q_b2','q_bm','q_km','q_kb','q_d1','q_d2','q_dm','q_d3','q_dm2','q_hra','q_hraP','q_oth'];
+const Q=['q_ko','q_s1','q_v1','q_s2','q_v2','q_join','q_pda','q_b1','q_b2','q_bm','q_km','q_kb','q_d1','q_d2','q_dm','q_d3','q_dm2','q_hra','q_hraP','q_oth'];
 const D=['d_arrK','d_rel','d_80e','d_80g','d_80tta','d_80u','d_arr','d_arrEe','d_arrEr','d_oinc','d_eePct','d_erPct','d_gpf','d_gis','d_ptax','d_ptm','d_tds','d_rent','d_metro','d_lic','d_ppf','d_tui','d_hlp','d_o80c','d_vnps','d_m1','d_m1s','d_m2','d_m2s','d_hli','d_ovia','reg'];
-const DEF={p_pran:'',p_aad:'',q_ko:'',q_nostip:false,q_s1:'',q_s2:'',q_s3:'',q_join:'',q_pmin:'',q_p1:'70',q_p2:'80',q_p3:'90',q_full:'',q_pda:true,p_jsk:'',p_code:'',p_mob:'',p_place:'',p_tan:'',p_bank:'',p_ifsc:'',d_arrK:'0',d_rel:'0',d_80e:'0',d_80g:'0',d_80tta:'0',d_80u:'0',p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'0',d_ptax:'2500',d_ptm:'2',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:''};
+const DEF={p_pran:'',p_aad:'',q_ko:'',q_s1:'',q_v1:'',q_s2:'none',q_v2:'',q_join:'',q_pda:true,p_jsk:'',p_code:'',p_mob:'',p_place:'',p_tan:'',p_bank:'',p_ifsc:'',d_arrK:'0',d_rel:'0',d_80e:'0',d_80g:'0',d_80tta:'0',d_80u:'0',p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'0',d_ptax:'2500',d_ptm:'2',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:''};
 const SAMPLE={pen:'nps',f:Object.assign({},DEF,{p_name:'जयदीप रघुवंशी (उदाहरण)',p_post:'प्राथमिक शिक्षक',p_office:'शासकीय प्राथमिक विद्यालय',q_b1:'36200',d_arr:'0'}),ov:{}};
 const $=i=>document.getElementById(i);
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
@@ -304,10 +295,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let S={pen:'nps',f:{},ov:{}};
 
 // month selects
-for(const id of ['q_bm','q_dm','q_dm2','q_km','q_full']){$(id).innerHTML='<option value="">कोई नहीं</option>'+MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}
+for(const id of ['q_bm','q_dm','q_dm2','q_km']){$(id).innerHTML='<option value="">कोई नहीं</option>'+MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}
 $('d_ptm').innerHTML=MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 // table body
-for(const k of [1,2,3])$('q_s'+k).innerHTML='<option value="">चुनें</option><option value="none">नहीं, अभी नहीं मिला</option><option value="ok">हां, वर्ष पूरा होते ही मिल गया</option>'+MON.map((m,i)=>`<option value="${i}">हां, ${m} से मिला</option>`).join('');
+for(const k of [1,2])$('q_s'+k).innerHTML=(k===1?'<option value="">चुनें</option>':'')+'<option value="none">नहीं बढ़ा</option>'+MON.map((m,i)=>i?`<option value="${i}">हां, ${m} से</option>`:'').join('');
 $('mt').tBodies[0].innerHTML=MON.map((m,i)=>`<tr><td>${m}</td><td><input id="t_b_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} मूल वेतन"></td><td><input id="t_d_${i}" type="number" inputmode="decimal" step="any" min="0" style="width:64px" aria-label="${m} DA प्रतिशत"></td><td id="t_da_${i}"></td><td><input id="t_h_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} HRA"></td><td><input id="t_o_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} अन्य भत्ते"></td><td id="t_g_${i}"></td></tr>`).join('')+'<tr><td><b>योग</b></td><td id="s_b"></td><td></td><td id="s_da"></td><td id="s_h"></td><td id="s_o"></td><td id="s_g"></td></tr>';
 
 const getF=id=>{const e=$(id);return e.type==='checkbox'?e.checked:e.value};
@@ -319,15 +310,10 @@ const CUT=new Date(2023,0,1);
 function joinD(){const j=new Date((S.f.q_join||'')+'T00:00:00');return isNaN(j)?null:j}
 function addY(d,k){const x=new Date(d);x.setFullYear(x.getFullYear()+k);return x}
 function isNewT(){const j=joinD();return !!j&&j>=CUT}
-// every step (80%, 90%, full pay) starts only after its order. Which of the three have to be asked for this tax year:
-// each one that falls due inside the year, the latest one due before it, and the one below that if it came late too
-const stepD=k=>{const d=new Date(joinD());d.setFullYear(d.getFullYear()+k);return d};
-const askSteps=()=>{
-  if(!PROB()||ix(S.f.q_full)<12)return [];
-  const ys=new Date(2026,2,1),ye=new Date(2027,1,28),a=[];
-  for(let k=3;k>=1;k--){const d=stepD(k);if(d>ye)continue;a.unshift(k);const v=S.f['q_s'+k];if(d<ys&&(v==='ok'||v===''||v==null))break}
-  return a};
-const PROB=()=>isNewT()&&!S.f.q_nostip&&!!num(S.f.q_pmin);
+// new teachers: pay is taken from the payslip, never worked out from 70/80/90%, because each step starts only after its order
+const PROB=()=>isNewT()&&!!num(S.f.q_b1);
+const joinIx=()=>{const j=joinD();return (j.getFullYear()-2026)*12+j.getMonth()-2}; // month of joining, 0 = March 2026
+const raise=k=>{const v=S.f['q_s'+k];return v===''||v==null||v==='none'?99:+v};
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
 const KEND=new Date(2027,1,28);
 const mIdx=d=>(d.getFullYear()-2026)*12+d.getMonth()-2;
@@ -369,26 +355,15 @@ function kramRow(){
   return `<table><tr><td>क्रमोन्नति: ${k&&k.due?`${k.y} वर्ष सेवा पूर्ण ${dmy(k.d)} · `:''}${o&&!isNaN(o)?`आदेश दिनांक ${dmy(o)} · `:''}बढ़ा हुआ वेतन ${MON[km]} से, मूल वेतन ${num(f.q_kb).toLocaleString('en-IN')}</td></tr></table>`;
 }
 function probInfo(i){
-  // returns {b, stip} for salary month i (0 = March 2026), worked out day by day
-  const f=S.f,j=new Date(f.q_join+'T00:00:00');if(isNaN(j))return null;
-  const y=2026+Math.floor((2+i)/12),m=(2+i)%12,dim=new Date(y,m+1,0).getDate();
-  const pmin=num(f.q_pmin),full=ix(f.q_full),reg=regBasic(i,pmin);
-  const pc=[num(f.q_p1),num(f.q_p2),num(f.q_p3)];
-  // a step counts once its year is over and its order has come; a higher step in hand includes the lower ones
-  const ask=askSteps(),got=k=>{const v=f['q_s'+k];if(!ask.includes(k))return !ask.length||k<ask[0];return v==='ok'||(v!==''&&v!=null&&v!=='none'&&i>=+v)};
-  let sum=0,stip=0,wd=0;
-  for(let d=1;d<=dim;d++){
-    const t=new Date(y,m,d);if(t<j)continue;wd++;
-    let yrs=t.getFullYear()-j.getFullYear();if(t.getMonth()<j.getMonth()||(t.getMonth()===j.getMonth()&&t.getDate()<j.getDate()))yrs--;
-    let L=Math.max(0,Math.min(3,yrs));while(L>0&&!got(L))L--;
-    if(i>=full||L>=3){sum+=reg}else{sum+=pmin*pc[L]/100;stip++}
-  }
-  return {b:Math.round(sum/dim),stip,work:wd>0};
+  // basic for salary month i from the payslip figures; only the month of joining is split by days
+  const f=S.f,ji=joinIx();if(i<ji)return {b:0};
+  let b=num(f.q_b1);if(i>=raise(1)){if(num(f.q_v1))b=num(f.q_v1);if(i>=raise(2)&&num(f.q_v2))b=num(f.q_v2)}
+  if(i===ji){const j=joinD(),dim=new Date(j.getFullYear(),j.getMonth()+1,0).getDate();b=Math.round(b*(dim-j.getDate()+1)/dim)}
+  return {b};
 }
-function basicAt(i){if(PROB()){const r=probInfo(i);if(r)return r.b}return regBasic(i,isNewT()?num(S.f.q_pmin):0)}
-function regBasic(i,pmin){
-  if(pmin)return num(S.f.q_b1)||pmin;
-  const f=S.f,b1=num(f.q_b1)||pmin,bm=ix(f.q_bm),km=ix(f.q_km),kb=num(f.q_kb);
+function basicAt(i){if(PROB()){const r=probInfo(i);if(r)return r.b}return regBasic(i)}
+function regBasic(i){
+  const f=S.f,b1=num(f.q_b1),bm=ix(f.q_bm),km=ix(f.q_km),kb=num(f.q_kb);
   const hasK=km<12&&kb>0;
   let b=b1;
   if(hasK&&km===bm){ if(i>=km)b=num(f.q_b2)||kb; }
@@ -401,7 +376,7 @@ function base(i){
   const d1=num(f.q_d1),d2=f.q_d2===''?d1:num(f.q_d2),dm=ix(f.q_dm),d3=f.q_d3===''?d2:num(f.q_d3),dm2=ix(f.q_dm2);
   const b=basicAt(i),hp=num(f.q_hraP);
   let d=i>=dm2?d3:i>=dm?d2:d1,h=hp?Math.round(b*hp/100):num(f.q_hra),o=num(f.q_oth);
-  if(PROB()){const r=probInfo(i);if(r){if(!b){d=0;h=0;o=0}else if(r.stip&&!f.q_pda){d=0;h=0}}}
+  if(PROB()){const r=probInfo(i);if(r){if(!b){d=0;h=0;o=0}else if(!f.q_pda){d=0;h=0}}}
   return {b,d,h,o};
 }
 function rows(){
@@ -473,21 +448,21 @@ function draw(){
   $('autoLine').textContent=b1?`अपने आप लगा: ${kTxt}${bmI<12?MON[bmI]+' से मूल वेतन '+b2.toLocaleString('en-IN')+', ':''}DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}${S.pen==='nps'?', NPS '+(S.f.d_eePct||0)+'% व शासन अंश '+(S.f.d_erPct||0)+'%':''}।`:'';
   {const nw=isNewT(),j=joinD();$('probBox').hidden=!nw;
    kramDraw(nw,j);idCheck();
-   $('joinNote').textContent=!j?'जॉइनिंग दिनांक भरने पर फॉर्म अपने आप आपके हिसाब से बन जाएगा।':nw?'आप नई नियुक्ति (परिवीक्षा) वाले शिक्षक हैं। "वेतन" हिस्से में स्टाइपेंड वाले खाने अपने आप खुल गए हैं।':'आपकी नियुक्ति 2023 से पहले की है, इसलिए स्टाइपेंड वाले खाने नहीं दिखेंगे। "वेतन" हिस्से में क्रमोन्नति वाले खाने देखें।';
-   if(nw){const pc=[S.f.q_p1,S.f.q_p2,S.f.q_p3,100];
-     const ys=new Date(2026,2,1),dayB=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return x},ask=askSteps(),full=ix(S.f.q_full)<12;
-     $('st_0').innerHTML=S.f.q_nostip?'<b>पूरा 100% वेतन माना गया है।</b>':!num(S.f.q_pmin)?'पहले ऊपर वेतनमान का न्यूनतम भरें।':full?'':ask.length?'<b>बढ़ा हुआ वेतन आदेश होने के बाद ही जुड़ता है। नीचे चुनें:</b>':`<b>पहला वर्ष ${dmy(dayB(stepD(1)))} को पूरा होगा, इसलिए इस वर्ष ${num(pc[0])}% फिक्स वेतन है।</b>`;
-     for(const k of [1,2,3]){const on=ask.includes(k);$('stR_'+k).hidden=!on;if(!on)continue;
-       const D=stepD(k),e=dayB(D),past=D<ys,v=S.f['q_s'+k]||'',t=e<new Date()?'हुआ':'होगा';
-       $('st_'+k).innerHTML=k<3?`${['','पहला','दूसरा'][k]} वर्ष ${dmy(e)} को पूरा ${t}। क्या <b>${num(pc[k])}%</b> का आदेश हो गया और बढ़ा वेतन मिलने लगा?`:`तीसरा वर्ष ${dmy(e)} को पूरा ${t}। क्या परिवीक्षा समाप्ति का आदेश हो गया और <b>पूरा वेतन</b> मिलने लगा?`;
-       // months before the year is over cannot be the answer
-       [...$('q_s'+k).options].forEach(o=>{const m=o.value===''||isNaN(o.value)?null:+o.value,no=m!==null&&!past&&new Date(2026,2+m+1,0)<D;o.hidden=o.disabled=no;if(o.value==='ok')o.textContent=past?'हां, मार्च 2026 से पहले से मिल रहा है':'हां, वर्ष पूरा होते ही मिल गया'});
-       $('st_'+k+'n').textContent=v===''?'यह चुनना ज़रूरी है। चुनने तक पुरानी दर मानी गई है।':v==='none'?'आदेश होने तक पुरानी दर मानी गई है।':v==='ok'?'':'पिछले महीनों का एरियर मिला हो तो "वेतन / क्रमोन्नति एरियर" में भरें।';}
-     $('q_b1').closest('label').firstChild.textContent='100% मिलने के बाद का मूल वेतन (खाली = न्यूनतम)';
-   }else $('q_b1').closest('label').firstChild.textContent='मूल वेतन (मार्च 2026 का)';}
+   $('joinNote').textContent=!j?'जॉइनिंग दिनांक भरने पर फॉर्म अपने आप आपके हिसाब से बन जाएगा।':nw?'आप नई नियुक्ति (परिवीक्षा) वाले शिक्षक हैं। "वेतन" हिस्से में नई नियुक्ति वाले खाने अपने आप खुल गए हैं।':'आपकी नियुक्ति 2023 से पहले की है, इसलिए नई नियुक्ति वाले खाने नहीं दिखेंगे। "वेतन" हिस्से में क्रमोन्नति वाले खाने देखें।';
+   const home=$(nw?'pbA':'pbB');if($('l_b1').parentNode!==home)home.prepend($('l_b1'));
+   $('l_b2').hidden=$('l_bm').hidden=nw;$('b1h').hidden=!nw;
+   $('b1t').textContent='मूल वेतन (मार्च 2026 का)';
+   if(nw){const ji=joinIx(),b=num(S.f.q_b1),n=x=>x.toLocaleString('en-IN');
+     if(ji>=0&&ji<12)$('b1t').textContent='मूल वेतन (पूरे महीने का)';
+     $('b1h').textContent=ji>=0?'पहली पूरी पर्ची से। जॉइनिंग के महीने का वेतन दिनों के हिसाब से अपने आप बनेगा।':'मार्च का वेतन, जो अप्रैल में मिला। पर्ची में "मूल वेतन / स्टाइपेंड" देखें।';
+     let h='';for(const m of [25300,32800,36200])for(const p of [70,80,90])if(Math.round(m*p/100)===b)h=`${n(b)} यानी ${n(m)} का ${p}%। आगे की दरें: `+[80,90,100].filter(q=>q>p).map(q=>`${q}% = ${n(Math.round(m*q/100))}`).join(', ')+'। पर्ची से मिलाकर भरें।';
+     $('pb_h').textContent=h;$('pb_h').hidden=!h;
+     for(const k of [1,2])[...$('q_s'+k).options].forEach(o=>{const m=o.value===''||o.value==='none'?99:+o.value,no=m<=ji||(k===2&&m<=raise(1));o.hidden=o.disabled=no});
+     const a=raise(1)<12;$('l_v1').hidden=!a;$('l_s2').hidden=!a;$('l_v2').hidden=!(a&&raise(2)<12);
+   }}
   if(PROB()){
     const g=[];C.R.forEach((x,i)=>{const l=g[g.length-1];if(l&&l.b===x.b)l.e=i;else g.push({b:x.b,s:i,e:i})});
-    $('autoLine').textContent='इस वर्ष का मूल वेतन: '+g.map(x=>`${MON[x.s]}${x.e>x.s?' से '+MON[x.e]:''}: ${x.b.toLocaleString('en-IN')}`).join('; ')+`। DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}।`+(g.some(x=>x.s===x.e)?' जिस महीने दर बदलती है, उस महीने का वेतन दिनों के हिसाब से बंटता है।':'');
+    $('autoLine').textContent='इस वर्ष का मूल वेतन: '+g.map(x=>`${MON[x.s]}${x.e>x.s?' से '+MON[x.e]:''}: ${x.b.toLocaleString('en-IN')}`).join('; ')+`। DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}।`;
   }
   const nps=S.pen==='nps';$('l_ee').hidden=!nps;$('l_er').hidden=!nps;$('l_gpf').hidden=nps;
   const dl=(rows)=>rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
@@ -521,8 +496,8 @@ document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=rad
 document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('input:not([type=radio]):not([type=checkbox]),textarea')){document.body.classList.remove('typing');flushDraw()}},120)});
 document.addEventListener('change',e=>{if(e.target.name==='pen'||e.target.tagName==='SELECT'||e.target.type==='checkbox'){readAll();draw()}});
 $('resetOv').onclick=()=>{S.ov={};draw()};
-$('clearAll').onclick=()=>{S={v4:1,v5:1,v6:1,pen:'nps',f:Object.assign({},DEF),ov:{},pp:{}};writeAll();draw();$('out').innerHTML='';$('pdf').hidden=true};
-$('sample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));S.v4=S.v5=S.v6=1;writeAll();draw()};
+$('clearAll').onclick=()=>{S={v4:1,v5:1,v6:1,v7:1,pen:'nps',f:Object.assign({},DEF),ov:{},pp:{}};writeAll();draw();$('out').innerHTML='';$('pdf').hidden=true};
+$('sample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));S.v4=S.v5=S.v6=S.v7=1;writeAll();draw()};
 
 // Roman letters -> Devanagari, for names and office typed in English
 const HDICT={govt:'शासकीय',government:'शासकीय',shaskiya:'शासकीय',shaskeeya:'शासकीय',shasakiya:'शासकीय',sha:'शास.',prathmik:'प्राथमिक',prathamik:'प्राथमिक',primary:'प्राथमिक',madhyamik:'माध्यमिक',middle:'माध्यमिक',uchchatar:'उच्चतर',uchch:'उच्च',higher:'उच्चतर',high:'हाई',secondary:'माध्यमिक',vidyalaya:'विद्यालय',vidyalay:'विद्यालय',school:'विद्यालय',shala:'शाला',ekikrit:'एकीकृत',kanya:'कन्या',balak:'बालक',ps:'प्राथमिक शाला',ms:'माध्यमिक शाला',hs:'हाई स्कूल',hss:'उच्चतर माध्यमिक विद्यालय',eps:'एकीकृत प्राथमिक शाला',ems:'एकीकृत माध्यमिक शाला',teacher:'शिक्षक',shikshak:'शिक्षक',shikshika:'शिक्षिका',adhyapak:'अध्यापक',sahayak:'सहायक',assistant:'सहायक',prathmik_shikshak:'प्राथमिक शिक्षक',varg:'वर्ग',shreni:'श्रेणी',upper:'उच्च',lower:'निम्न',headmaster:'प्रधानाध्यापक',hm:'प्रधानाध्यापक',pradhanadhyapak:'प्रधानाध्यापक',principal:'प्राचार्य',pracharya:'प्राचार्य',lecturer:'व्याख्याता',vyakhyata:'व्याख्याता',atithi:'अतिथि',guest:'अतिथि',sanvida:'संविदा',beo:'विकासखंड शिक्षा अधिकारी',deo:'जिला शिक्षा अधिकारी',brc:'बीआरसी',jsk:'जनशिक्षा केंद्र',jan:'जन',kendra:'केंद्र',kendr:'केंद्र',center:'केंद्र',centre:'केंद्र',janshiksha:'जनशिक्षा',sankul:'संकुल',block:'विकासखंड',vikaskhand:'विकासखंड',vikas:'विकास',khand:'खंड',district:'जिला',jila:'जिला',zila:'जिला',shiksha:'शिक्षा',education:'शिक्षा',adhikari:'अधिकारी',officer:'अधिकारी',karyalay:'कार्यालय',karyalaya:'कार्यालय',office:'कार्यालय',gram:'ग्राम',village:'ग्राम',post:'पोस्ट',tehsil:'तहसील',mp:'म.प्र.',guna:'गुना',bhopal:'भोपाल',indore:'इंदौर',gwalior:'ग्वालियर',jabalpur:'जबलपुर',ujjain:'उज्जैन',sagar:'सागर',rewa:'रीवा',ashoknagar:'अशोकनगर',shivpuri:'शिवपुरी',raghogarh:'राघौगढ़',bamori:'बमोरी',chachoda:'चाचौड़ा',chachora:'चाचौड़ा',aron:'आरोन',kumbhraj:'कुंभराज',maksudangarh:'मकसूदनगढ़',singhpur:'सिंहपुर',rampur:'रामपुर',mayana:'मायना',kumar:'कुमार',kumari:'कुमारी',singh:'सिंह',ram:'राम',raj:'राज',lal:'लाल',prasad:'प्रसाद',chand:'चंद',nath:'नाथ',devi:'देवी',bai:'बाई',ji:'जी',jay:'जय',jai:'जय',jaydeep:'जयदीप',jaideep:'जयदीप',sharma:'शर्मा',verma:'वर्मा',varma:'वर्मा',yadav:'यादव',kushwah:'कुशवाह',kushwaha:'कुशवाहा',raghuwanshi:'रघुवंशी',raghuvanshi:'रघुवंशी',jain:'जैन',gupta:'गुप्ता',tiwari:'तिवारी',tiwary:'तिवारी',mishra:'मिश्रा',dubey:'दुबे',dube:'दुबे',pandey:'पांडे',pande:'पांडे',shrivastava:'श्रीवास्तव',srivastava:'श्रीवास्तव',rajput:'राजपूत',meena:'मीणा',ahirwar:'अहिरवार',dhakad:'धाकड़',dhakar:'धाकड़',lodhi:'लोधी',kirar:'किरार',rathore:'राठौर',rathour:'राठौर',chouhan:'चौहान',chauhan:'चौहान',tomar:'तोमर',bhadoriya:'भदौरिया',bhadauria:'भदौरिया',sahu:'साहू',soni:'सोनी',khan:'खान',ojha:'ओझा',sen:'सेन',dhanuk:'धानुक',jatav:'जाटव',mahor:'माहौर',bairagi:'बैरागी',sikarwar:'सिकरवार',parihar:'परिहार',shri:'श्री',shree:'श्री',sri:'श्री',mr:'श्री',smt:'श्रीमती',mrs:'श्रीमती',ms_:'सुश्री',km:'कु.',dr:'डॉ.',and:'एवं',of:'',the:'',patel:'पटेल',prajapati:'प्रजापति',chandra:'चंद्र',krishna:'कृष्ण',krishn:'कृष्ण',pal:'पाल',narayan:'नारायण',narayana:'नारायण',laxmi:'लक्ष्मी',lakshmi:'लक्ष्मी',sunita:'सुनीता',anita:'अनीता',vinita:'विनीता',kajal:'काजल',shivani:'शिवानी',rani:'रानी',division:'श्रेणी',udt:'उच्च श्रेणी शिक्षक',ldt:'निम्न श्रेणी शिक्षक',mohan:'मोहन',prakash:'प्रकाश',narendra:'नरेंद्र',rajendra:'राजेंद्र',mahendra:'महेंद्र',surendra:'सुरेंद्र',devendra:'देवेंद्र',jitendra:'जितेंद्र',dharmendra:'धर्मेंद्र',pushpendra:'पुष्पेंद्र',shailendra:'शैलेंद्र',virendra:'वीरेंद्र',gyan:'ज्ञान',gyanendra:'ज्ञानेंद्र',bharat:'भारत',kamal:'कमल',ramesh:'रमेश',suresh:'सुरेश',rajesh:'राजेश',dinesh:'दिनेश',mukesh:'मुकेश',santosh:'संतोष',ashok:'अशोक',vijay:'विजय',ajay:'अजय',sanjay:'संजय',manish:'मनीष',rakesh:'राकेश',raghuveer:'रघुवीर',raghuvir:'रघुवीर',arvind:'अरविंद',govind:'गोविंद',hari:'हरि',shiv:'शिव',shyam:'श्याम',radha:'राधा',sita:'सीता',geeta:'गीता',gita:'गीता',meera:'मीरा',pinki:'पिंकी',sapna:'सपना',priya:'प्रिया',neha:'नेहा',pooja:'पूजा',puja:'पूजा',anjali:'अंजलि',kiran:'किरण',ravi:'रवि',amit:'अमित',sumit:'सुमित',rahul:'राहुल',vikas:'विकास',ashish:'आशीष',nitin:'नितिन',pradeep:'प्रदीप',sandeep:'संदीप',kuldeep:'कुलदीप',dilip:'दिलीप',dileep:'दिलीप',bhagwan:'भगवान',das:'दास',kishor:'किशोर',kishore:'किशोर',kailash:'कैलाश',mangal:'मंगल',shrimati:'श्रीमती',kamla:'कमला',kamala:'कमला',anand:'आनंद',dinanath:'दीनानाथ',vimla:'विमला',nirmala:'निर्मला',urmila:'उर्मिला',sharda:'शारदा',saroj:'सरोज',manju:'मंजू',kalpana:'कल्पना',rajni:'रजनी',sushila:'सुशीला',premlata:'प्रेमलता',madhu:'मधु',suman:'सुमन',ramkumar:'रामकुमार',ramnaresh:'रामनरेश',ramsingh:'रामसिंह',shreemati:'श्रीमती',kalan:'कलां',khurd:'खुर्द',nagar:'नगर',pur:'पुर',colony:'कॉलोनी',ward:'वार्ड',chaturvedi:'चतुर्वेदी',dwivedi:'द्विवेदी',trivedi:'त्रिवेदी',saxena:'सक्सेना',agrawal:'अग्रवाल',agarwal:'अग्रवाल',bansal:'बंसल',goyal:'गोयल',khatik:'खटीक',kori:'कोरी',bhil:'भील',sahariya:'सहरिया',lodha:'लोधा',baghel:'बघेल',jatav_:'जाटव'};
@@ -610,7 +585,7 @@ function salaryPage(C){
   const pd=fitRows(880-empRows()*19,25);
   const mt=`<table class="big sal" ${pd}><tr><th>माह</th><th>मूल वेतन</th><th>डी.ए. %</th><th>महंगाई भत्ता</th><th>मकान किराया</th><th>अन्य भत्ते</th><th>कुल वेतन</th><th>${nps?'एन.पी.एस. कर्मचारी':'जी.पी.एफ.'}</th><th>समूह बीमा</th><th>व्यवसाय कर</th><th>कुल कटौती</th><th>शुद्ध वेतन</th><th>एन.पी.एस. शासन</th></tr>${rows}${tot}</table>`;
   const sm=`<table class="big" ${pd}><tr><td>कुल वेतन (12 माह)</td><td class="n">${n(sumG)}</td></tr><tr><td>महंगाई भत्ता एरियर</td><td class="n">${n(C.arrDA)}</td></tr><tr><td>वेतन / क्रमोन्नति एरियर</td><td class="n">${n(C.arrK)}</td></tr><tr><td>एन.पी.एस. शासन अंश (आय में जोड़ा गया)</td><td class="n">${n(C.er)}</td></tr><tr class="t"><td>आयकर हेतु कुल वेतन</td><td class="n">${n(C.gross)}</td></tr><tr><td>व्यवसाय कर (वर्ष)</td><td class="n">${n(C.ptax)}</td></tr><tr><td>अब तक काटा गया आयकर (टी.डी.एस.)</td><td class="n">${n(C.tds)}</td></tr></table>`;
-  return `<div class="pg"><div class="hd"><b>वार्षिक वेतन विवरण</b><i>आयकर गणना हेतु · पेज 1</i>कर वर्ष 2026-27 (मार्च 2026 से फरवरी 2027 का वेतन)</div>${empTable(f,nps)}${PROB()?`<table><tr><td>परिवीक्षा: नियुक्ति दिनांक ${dmy(joinD())} · स्टाइपेंड प्रथम वर्ष ${esc(f.q_p1)}%, द्वितीय ${esc(f.q_p2)}%, तृतीय ${esc(f.q_p3)}% · वेतनमान न्यूनतम ${n(num(f.q_pmin))}${askSteps().map(k=>{const v=f['q_s'+k],q=[0,f.q_p2,f.q_p3,100][k]+'%';return v==='none'||!v?` · ${q} का आदेश लंबित`:v==='ok'?'':` · ${q} वेतन ${MON[+v]} से`}).join('')}${ix(f.q_full)<12?' · 100% वेतन '+MON[ix(f.q_full)]+' से':''}</td></tr></table>`:''}${kramRow()}${mt}<div style="font-size:9.5px;margin-top:3px">कुल कटौती और शुद्ध वेतन में आयकर (टी.डी.एस.) नहीं घटाया गया है।</div>${sm}<div class="grow"></div>${SIGN()}${FOOT}</div>`;
+  return `<div class="pg"><div class="hd"><b>वार्षिक वेतन विवरण</b><i>आयकर गणना हेतु · पेज 1</i>कर वर्ष 2026-27 (मार्च 2026 से फरवरी 2027 का वेतन)</div>${empTable(f,nps)}${PROB()?`<table><tr><td>परिवीक्षा: नियुक्ति दिनांक ${dmy(joinD())} · मूल वेतन ${n(num(f.q_b1))}${[1,2].map(k=>raise(1)<12&&raise(k)<12&&num(f['q_v'+k])?` · ${MON[raise(k)]} से ${n(num(f['q_v'+k]))}`:'').join('')}</td></tr></table>`:''}${kramRow()}${mt}<div style="font-size:9.5px;margin-top:3px">कुल कटौती और शुद्ध वेतन में आयकर (टी.डी.एस.) नहीं घटाया गया है।</div>${sm}<div class="grow"></div>${SIGN()}${FOOT}</div>`;
 }
 const SLAB_NEW=[[0,400000,0],[400000,800000,5],[800000,1200000,10],[1200000,1600000,15],[1600000,2000000,20],[2000000,2400000,25],[2400000,Infinity,30]];
 const SLAB_OLD=age=>age==2?[[0,500000,0],[500000,1000000,20],[1000000,Infinity,30]]:[[0,age==1?300000:250000,0],[age==1?300000:250000,500000,5],[500000,1000000,20],[1000000,Infinity,30]];
@@ -695,7 +670,7 @@ async function savePdf(){
   }
 }
 $('mk').onclick=async()=>{
-  const msg=$('msg');flushDraw();if(!chosenReg()){msg.textContent='पहले ऊपर चुनें: नई कर व्यवस्था या पुरानी कर व्यवस्था। पत्रक में सिर्फ वही व्यवस्था आएगी।';$('reg').focus();$('reg').scrollIntoView({block:'center'});return}const un=askSteps().find(k=>!S.f['q_s'+k]);if(un){msg.textContent='पहले "वेतन" हिस्से में चुनें: बढ़े हुए वेतन का आदेश हुआ या नहीं।';$('q_s'+un).focus();$('stR_'+un).scrollIntoView({block:'center'});return}msg.textContent='पत्रक बन रहा है…';
+  const msg=$('msg');flushDraw();if(!chosenReg()){msg.textContent='पहले ऊपर चुनें: नई कर व्यवस्था या पुरानी कर व्यवस्था। पत्रक में सिर्फ वही व्यवस्था आएगी।';$('reg').focus();$('reg').scrollIntoView({block:'center'});return}if(isNewT()){const f=S.f,un=!num(f.q_b1)?'q_b1':f.q_s1===''?'q_s1':raise(1)<12&&!num(f.q_v1)?'q_v1':raise(1)<12&&raise(2)<12&&!num(f.q_v2)?'q_v2':'';if(un){msg.textContent='पहले "वेतन" हिस्से में भरें: '+{q_b1:'पर्ची का मूल वेतन।',q_s1:'मूल वेतन बढ़ा या नहीं।',q_v1:'बढ़ने के बाद का मूल वेतन।',q_v2:'दूसरी बार बढ़ने के बाद का मूल वेतन।'}[un];$(un).focus();$(un).scrollIntoView({block:'center'});return}}msg.textContent='पत्रक बन रहा है…';
   $('sheet').innerHTML=sheetHTML();
   try{
     await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
@@ -718,9 +693,9 @@ function start(data){
   if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
   if(st&&st.f&&st.f.p_name==='राम कुमार शर्मा (उदाहरण)')st=null; // untouched old sample
   if(st&&st.f&&!st.v4&&!num(st.f.d_ptax))st.f.d_ptax='2500'; // data saved before the tax was pre-filled, once only
-  if(st&&st.f&&!st.v6)st.f.q_s1=st.f.q_s2=st.f.q_s3=''; // only the order question remains: start it clean once
+  if(st&&st.f&&!st.v7){const f=st.f;if(num(f.q_pmin))f.q_b1='';f.q_s1='';f.q_s2='none'} // new-teacher pay is now read from the payslip: ask again once
   S=st&&st.f?st:JSON.parse(JSON.stringify(SAMPLE));
-  S.v4=S.v5=S.v6=1;S.f=Object.assign({},DEF,S.f);S.ov=S.ov||{};S.pp=S.pp||{};
+  S.v4=S.v5=S.v6=S.v7=1;S.f=Object.assign({},DEF,S.f);S.ov=S.ov||{};S.pp=S.pp||{};
   writeAll();draw();
 }
 const h=window.claude?.hot;
