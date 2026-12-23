@@ -156,11 +156,11 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 </div>
 <div class="note" id="st_0" style="color:var(--ink);margin-top:12px"></div>
 <div id="stNow"></div>
-<details id="stOld" hidden><summary>पिछले वर्षों की बढ़ोतरी देर से मिली? (सिर्फ तब खोलें)</summary><p class="note">ज़्यादातर शिक्षकों को यहां कुछ नहीं बदलना है। सिर्फ तब चुनें जब पुरानी बढ़ोतरी मार्च 2026 तक भी नहीं मिली थी।</p></details>
 <div id="stR_1" hidden style="margin-top:10px"><p class="note" id="st_1" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s1" aria-label="बढ़ा हुआ वेतन किस महीने से मिला"></select></div>
 <div id="stR_2" hidden style="margin-top:10px"><p class="note" id="st_2" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s2" aria-label="बढ़ा हुआ वेतन किस महीने से मिला"></select></div>
 <div id="stR_3" hidden style="margin-top:10px"><p class="note" id="st_3" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s3" aria-label="बढ़ा हुआ वेतन किस महीने से मिला"></select></div>
-<details style="margin-top:10px"><summary>प्रतिशत अलग हों तो बदलें</summary>
+<details style="margin-top:10px"><summary>दर अलग हो या पुरानी बढ़ोतरी देर से मिली हो</summary>
+<div id="stOld" hidden></div>
 <div class="grid">
 <label>पहले वर्ष %<input id="q_p1" type="number" inputmode="decimal" min="0" max="100"></label>
 <label>दूसरे वर्ष %<input id="q_p2" type="number" inputmode="decimal" min="0" max="100"></label>
@@ -470,13 +470,14 @@ function draw(){
    if(nw){const pc=[S.f.q_p1,S.f.q_p2,S.f.q_p3,100];
      // one step lasts a full year from the joining date; show the whole ladder and mark this tax year
      const ys=new Date(2026,2,1),ye=new Date(2027,1,28),dayB=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return x};
-     const stage=[0,1,2,3].map(n=>{const a=addY(j,n),b=n<3?dayB(addY(j,n+1)):null,now=a<=ye&&(!b||b>=ys);
-       return `<tr${now?' style="color:var(--rose);font-weight:600"':''}><td style="padding:3px 10px 3px 0">${['पहला वर्ष','दूसरा वर्ष','तीसरा वर्ष','उसके बाद'][n]}</td><td style="padding:3px 10px 3px 0">${dmy(a)} से${b?' '+dmy(b):''}</td><td style="text-align:right">${num(pc[n])}%</td></tr>`}).join('');
-     $('st_0').innerHTML=S.f.q_nostip?'शुरू से पूरा 100% वेतन माना गया है।':`<b>हर दर पूरे एक वर्ष चलती है:</b><table style="border-collapse:collapse;font-size:14px;margin:4px 0">${stage}</table><span>गुलाबी पंक्तियाँ इस वर्ष (मार्च 2026 से फरवरी 2027) में लगती हैं।</span>${num(S.f.q_pmin)?'':'<br>ऊपर वेतनमान का न्यूनतम भरें।'}`;
+     // only the rates that fall inside this tax year matter, so only those are shown
+     const stage=[0,1,2,3].map(n=>{const a=addY(j,n),b=n<3?dayB(addY(j,n+1)):ye;if(a>ye||b<ys)return '';
+       return `<tr><td style="padding:4px 14px 4px 0">${dmy(a<ys?ys:a)} से ${dmy(b>ye?ye:b)}</td><td style="text-align:right;color:var(--rose);font-weight:600">${num(pc[n])}%</td></tr>`}).join('');
+     $('st_0').innerHTML=(S.f.q_nostip||addY(j,3)<=ys?'<b>इस वर्ष आपको पूरे साल 100% वेतन मिलना है।</b>':`<b>इस वर्ष आपके वेतन की दर:</b><table style="border-collapse:collapse;font-size:15px;margin-top:4px">${stage}</table>`)+(num(S.f.q_pmin)?'':'<br>ऊपर वेतनमान का न्यूनतम भरें।');
      let old=0;
      for(const k of [1,2,3]){const dd=addY(j,k),show=dd<=ye&&!S.f.q_nostip,past=dd<ys,box=$('stR_'+k),home=$(past?'stOld':'stNow');
        if(box.parentNode!==home)home.append(box);box.hidden=!show;
-       if(show&&past){old++;if(S.f['q_s'+k])$('stOld').open=true}
+       if(show&&past){old++;if(S.f['q_s'+k])$('stOld').closest('details').open=true}
        if(show)$('st_'+k).textContent=past?`${dmy(dd)} से ${num(pc[k])}% मिलना था। मार्च 2026 के बाद मिला हो तभी महीना चुनें:`:`इस वर्ष ${dmy(dd)} से ${num(pc[k])}% मिलना है। समय पर मिला हो तो कुछ न बदलें; देर से मिला हो तो महीना चुनें:`;}
      $('stOld').hidden=!old;
      $('q_b1').closest('label').firstChild.textContent='100% मिलने के बाद का मूल वेतन (खाली = न्यूनतम)';
