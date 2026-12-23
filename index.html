@@ -155,8 +155,9 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 <label class="chk"><input type="checkbox" id="q_pda"> स्टाइपेंड पर महंगाई भत्ता और HRA भी मिलते हैं (पर्ची देखें)</label>
 </div>
 <div class="note" id="st_0" style="color:var(--ink);margin-top:12px"></div>
-<div id="stR_3" hidden style="margin-top:12px"><p class="note" id="st_3" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s3" aria-label="परिवीक्षा समाप्ति आदेश और पूरा वेतन"></select><p class="note" id="st_3n" style="margin:6px 0 0"></p></div>
-<div hidden><select id="q_s1"></select><select id="q_s2"></select></div>
+<div id="stR_1" hidden style="margin-top:14px"><p class="note" id="st_1" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s1" aria-label="दूसरे वर्ष की दर का आदेश"></select><p class="note" id="st_1n" style="margin:6px 0 0"></p></div>
+<div id="stR_2" hidden style="margin-top:14px"><p class="note" id="st_2" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s2" aria-label="तीसरे वर्ष की दर का आदेश"></select><p class="note" id="st_2n" style="margin:6px 0 0"></p></div>
+<div id="stR_3" hidden style="margin-top:14px"><p class="note" id="st_3" style="margin:0 0 6px;color:var(--ink)"></p><select id="q_s3" aria-label="परिवीक्षा समाप्ति आदेश और पूरा वेतन"></select><p class="note" id="st_3n" style="margin:6px 0 0"></p></div>
 <details style="margin-top:10px"><summary>दर अलग हो तो बदलें</summary>
 <div class="grid">
 <label>पहले वर्ष %<input id="q_p1" type="number" inputmode="decimal" min="0" max="100"></label>
@@ -306,8 +307,7 @@ let S={pen:'nps',f:{},ov:{}};
 for(const id of ['q_bm','q_dm','q_dm2','q_km','q_full']){$(id).innerHTML='<option value="">कोई नहीं</option>'+MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}
 $('d_ptm').innerHTML=MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('');
 // table body
-for(const k of [1,2])$('q_s'+k).innerHTML='<option value=""></option>';
-$('q_s3').innerHTML='<option value="">चुनें</option><option value="none">नहीं, अभी फिक्स वेतन ही मिल रहा है</option><option value="ok">हां, 3 वर्ष पूरे होते ही मिल गया</option>'+MON.map((m,i)=>`<option value="${i}">हां, ${m} से मिला</option>`).join('');
+for(const k of [1,2,3])$('q_s'+k).innerHTML='<option value="">चुनें</option><option value="none">नहीं, अभी नहीं मिला</option><option value="ok">हां, वर्ष पूरा होते ही मिल गया</option>'+MON.map((m,i)=>`<option value="${i}">हां, ${m} से मिला</option>`).join('');
 $('mt').tBodies[0].innerHTML=MON.map((m,i)=>`<tr><td>${m}</td><td><input id="t_b_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} मूल वेतन"></td><td><input id="t_d_${i}" type="number" inputmode="decimal" step="any" min="0" style="width:64px" aria-label="${m} DA प्रतिशत"></td><td id="t_da_${i}"></td><td><input id="t_h_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} HRA"></td><td><input id="t_o_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} अन्य भत्ते"></td><td id="t_g_${i}"></td></tr>`).join('')+'<tr><td><b>योग</b></td><td id="s_b"></td><td></td><td id="s_da"></td><td id="s_h"></td><td id="s_o"></td><td id="s_g"></td></tr>';
 
 const getF=id=>{const e=$(id);return e.type==='checkbox'?e.checked:e.value};
@@ -319,9 +319,14 @@ const CUT=new Date(2023,0,1);
 function joinD(){const j=new Date((S.f.q_join||'')+'T00:00:00');return isNaN(j)?null:j}
 function addY(d,k){const x=new Date(d);x.setFullYear(x.getFullYear()+k);return x}
 function isNewT(){const j=joinD();return !!j&&j>=CUT}
-// third anniversary of joining, and whether it falls by the end of this tax year (then the order decides full pay)
-const done3=()=>{const j=joinD();if(!j)return null;const d=new Date(j);d.setFullYear(d.getFullYear()+3);return d};
-const askOrd=()=>PROB()&&ix(S.f.q_full)>=12&&done3()<=new Date(2027,1,28);
+// every step (80%, 90%, full pay) starts only after its order. Which of the three have to be asked for this tax year:
+// each one that falls due inside the year, the latest one due before it, and the one below that if it came late too
+const stepD=k=>{const d=new Date(joinD());d.setFullYear(d.getFullYear()+k);return d};
+const askSteps=()=>{
+  if(!PROB()||ix(S.f.q_full)<12)return [];
+  const ys=new Date(2026,2,1),ye=new Date(2027,1,28),a=[];
+  for(let k=3;k>=1;k--){const d=stepD(k);if(d>ye)continue;a.unshift(k);const v=S.f['q_s'+k];if(d<ys&&(v==='ok'||v===''||v==null))break}
+  return a};
 const PROB=()=>isNewT()&&!S.f.q_nostip&&!!num(S.f.q_pmin);
 const dmy=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+d.getFullYear();
 const KEND=new Date(2027,1,28);
@@ -369,13 +374,13 @@ function probInfo(i){
   const y=2026+Math.floor((2+i)/12),m=(2+i)%12,dim=new Date(y,m+1,0).getDate();
   const pmin=num(f.q_pmin),full=ix(f.q_full),reg=regBasic(i,pmin);
   const pc=[num(f.q_p1),num(f.q_p2),num(f.q_p3)];
-  // the 80% and 90% steps follow the joining date; full pay needs the order as well
-  const got=k=>{if(k<3)return true;const v=f.q_s3;return v==='ok'||(v!==''&&v!=null&&v!=='none'&&i>=+v)};
+  // a step counts once its year is over and its order has come; a higher step in hand includes the lower ones
+  const ask=askSteps(),got=k=>{const v=f['q_s'+k];if(!ask.includes(k))return !ask.length||k<ask[0];return v==='ok'||(v!==''&&v!=null&&v!=='none'&&i>=+v)};
   let sum=0,stip=0,wd=0;
   for(let d=1;d<=dim;d++){
     const t=new Date(y,m,d);if(t<j)continue;wd++;
     let yrs=t.getFullYear()-j.getFullYear();if(t.getMonth()<j.getMonth()||(t.getMonth()===j.getMonth()&&t.getDate()<j.getDate()))yrs--;
-    let L=0;while(L<3&&L<yrs&&got(L+1))L++;
+    let L=Math.max(0,Math.min(3,yrs));while(L>0&&!got(L))L--;
     if(i>=full||L>=3){sum+=reg}else{sum+=pmin*pc[L]/100;stip++}
   }
   return {b:Math.round(sum/dim),stip,work:wd>0};
@@ -470,20 +475,14 @@ function draw(){
    kramDraw(nw,j);idCheck();
    $('joinNote').textContent=!j?'जॉइनिंग दिनांक भरने पर फॉर्म अपने आप आपके हिसाब से बन जाएगा।':nw?'आप नई नियुक्ति (परिवीक्षा) वाले शिक्षक हैं। "वेतन" हिस्से में स्टाइपेंड वाले खाने अपने आप खुल गए हैं।':'आपकी नियुक्ति 2023 से पहले की है, इसलिए स्टाइपेंड वाले खाने नहीं दिखेंगे। "वेतन" हिस्से में क्रमोन्नति वाले खाने देखें।';
    if(nw){const pc=[S.f.q_p1,S.f.q_p2,S.f.q_p3,100];
-     // one step lasts a full year from the joining date; show the whole ladder and mark this tax year
-     const ys=new Date(2026,2,1),ye=new Date(2027,1,28),dayB=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return x};
-     // only the rates that fall inside this tax year matter, so only those are shown
-     const stage=[0,1,2,3].map(n=>{const a=addY(j,n),b=n<3?dayB(addY(j,n+1)):ye;if(a>ye||b<ys)return '';
-       return `<tr><td style="padding:4px 14px 4px 0">${dmy(a<ys?ys:a)} से ${dmy(b>ye?ye:b)}</td><td style="text-align:right;color:var(--rose);font-weight:600">${num(pc[n])}%</td></tr>`}).join('');
-     const D3=addY(j,3),D3e=dayB(D3),over=D3<=ye,past=D3<ys,full=ix(S.f.q_full)<12,v=S.f.q_s3;
-     $('st_0').innerHTML=S.f.q_nostip?'<b>पूरा 100% वेतन माना गया है।</b>':over?`<b>3 वर्ष की परिवीक्षा अवधि ${dmy(D3e)} को पूरी ${past?'हो चुकी है':D3e<new Date()?'हुई':'होगी'}।</b>`:`<b>3 वर्ष ${dmy(D3e)} को पूरे होंगे, इसलिए इस वर्ष फिक्स वेतन है:</b><table style="border-collapse:collapse;font-size:15px;margin-top:4px">${stage}</table>`;
-     if(!num(S.f.q_pmin))$('st_0').innerHTML+='<br>ऊपर वेतनमान का न्यूनतम भरें।';
-     $('stR_3').hidden=!over||S.f.q_nostip||full;
-     $('st_3').textContent='क्या परिवीक्षा समाप्ति का आदेश हो गया और पूरा वेतन मिलने लगा?';
-     // months before the three years end cannot be the answer
-     [...$('q_s3').options].forEach(o=>{const m=o.value===''||isNaN(o.value)?null:+o.value,no=m!==null&&!past&&new Date(2026,2+m+1,0)<D3;o.hidden=o.disabled=no;if(o.value==='ok')o.textContent=past?'हां, मार्च 2026 से पहले से मिल रहा है':'हां, 3 वर्ष पूरे होते ही मिल गया'});
-     const lo=num(pc[2])+'%';
-     $('st_3n').textContent=v===''?`यह चुनना ज़रूरी है। अभी ${lo} फिक्स वेतन मानकर हिसाब दिख रहा है।`:v==='none'?`आदेश होने तक ${lo} फिक्स वेतन माना गया है।`:v==='ok'?'':`${MON[+v]} से पहले ${lo} फिक्स वेतन माना गया है। पिछले महीनों का एरियर मिला हो तो "वेतन / क्रमोन्नति एरियर" में भरें।`;
+     const ys=new Date(2026,2,1),dayB=d=>{const x=new Date(d);x.setDate(x.getDate()-1);return x},ask=askSteps(),full=ix(S.f.q_full)<12;
+     $('st_0').innerHTML=S.f.q_nostip?'<b>पूरा 100% वेतन माना गया है।</b>':!num(S.f.q_pmin)?'पहले ऊपर वेतनमान का न्यूनतम भरें।':full?'':ask.length?'<b>बढ़ा हुआ वेतन आदेश होने के बाद ही जुड़ता है। नीचे चुनें:</b>':`<b>पहला वर्ष ${dmy(dayB(stepD(1)))} को पूरा होगा, इसलिए इस वर्ष ${num(pc[0])}% फिक्स वेतन है।</b>`;
+     for(const k of [1,2,3]){const on=ask.includes(k);$('stR_'+k).hidden=!on;if(!on)continue;
+       const D=stepD(k),e=dayB(D),past=D<ys,v=S.f['q_s'+k]||'',t=e<new Date()?'हुआ':'होगा';
+       $('st_'+k).innerHTML=k<3?`${['','पहला','दूसरा'][k]} वर्ष ${dmy(e)} को पूरा ${t}। क्या <b>${num(pc[k])}%</b> का आदेश हो गया और बढ़ा वेतन मिलने लगा?`:`तीसरा वर्ष ${dmy(e)} को पूरा ${t}। क्या परिवीक्षा समाप्ति का आदेश हो गया और <b>पूरा वेतन</b> मिलने लगा?`;
+       // months before the year is over cannot be the answer
+       [...$('q_s'+k).options].forEach(o=>{const m=o.value===''||isNaN(o.value)?null:+o.value,no=m!==null&&!past&&new Date(2026,2+m+1,0)<D;o.hidden=o.disabled=no;if(o.value==='ok')o.textContent=past?'हां, मार्च 2026 से पहले से मिल रहा है':'हां, वर्ष पूरा होते ही मिल गया'});
+       $('st_'+k+'n').textContent=v===''?'यह चुनना ज़रूरी है। चुनने तक पुरानी दर मानी गई है।':v==='none'?'आदेश होने तक पुरानी दर मानी गई है।':v==='ok'?'':'पिछले महीनों का एरियर मिला हो तो "वेतन / क्रमोन्नति एरियर" में भरें।';}
      $('q_b1').closest('label').firstChild.textContent='100% मिलने के बाद का मूल वेतन (खाली = न्यूनतम)';
    }else $('q_b1').closest('label').firstChild.textContent='मूल वेतन (मार्च 2026 का)';}
   if(PROB()){
@@ -611,7 +610,7 @@ function salaryPage(C){
   const pd=fitRows(880-empRows()*19,25);
   const mt=`<table class="big sal" ${pd}><tr><th>माह</th><th>मूल वेतन</th><th>डी.ए. %</th><th>महंगाई भत्ता</th><th>मकान किराया</th><th>अन्य भत्ते</th><th>कुल वेतन</th><th>${nps?'एन.पी.एस. कर्मचारी':'जी.पी.एफ.'}</th><th>समूह बीमा</th><th>व्यवसाय कर</th><th>कुल कटौती</th><th>शुद्ध वेतन</th><th>एन.पी.एस. शासन</th></tr>${rows}${tot}</table>`;
   const sm=`<table class="big" ${pd}><tr><td>कुल वेतन (12 माह)</td><td class="n">${n(sumG)}</td></tr><tr><td>महंगाई भत्ता एरियर</td><td class="n">${n(C.arrDA)}</td></tr><tr><td>वेतन / क्रमोन्नति एरियर</td><td class="n">${n(C.arrK)}</td></tr><tr><td>एन.पी.एस. शासन अंश (आय में जोड़ा गया)</td><td class="n">${n(C.er)}</td></tr><tr class="t"><td>आयकर हेतु कुल वेतन</td><td class="n">${n(C.gross)}</td></tr><tr><td>व्यवसाय कर (वर्ष)</td><td class="n">${n(C.ptax)}</td></tr><tr><td>अब तक काटा गया आयकर (टी.डी.एस.)</td><td class="n">${n(C.tds)}</td></tr></table>`;
-  return `<div class="pg"><div class="hd"><b>वार्षिक वेतन विवरण</b><i>आयकर गणना हेतु · पेज 1</i>कर वर्ष 2026-27 (मार्च 2026 से फरवरी 2027 का वेतन)</div>${empTable(f,nps)}${PROB()?`<table><tr><td>परिवीक्षा: नियुक्ति दिनांक ${dmy(joinD())} · स्टाइपेंड प्रथम वर्ष ${esc(f.q_p1)}%, द्वितीय ${esc(f.q_p2)}%, तृतीय ${esc(f.q_p3)}% · वेतनमान न्यूनतम ${n(num(f.q_pmin))}${askOrd()?(f.q_s3==='none'||f.q_s3===''?' · परिवीक्षा समाप्ति आदेश लंबित':f.q_s3==='ok'?' · परिवीक्षा पूर्ण, 100% वेतन':` · 100% वेतन ${MON[+f.q_s3]} से`):''}${ix(f.q_full)<12?' · 100% वेतन '+MON[ix(f.q_full)]+' से':''}</td></tr></table>`:''}${kramRow()}${mt}<div style="font-size:9.5px;margin-top:3px">कुल कटौती और शुद्ध वेतन में आयकर (टी.डी.एस.) नहीं घटाया गया है।</div>${sm}<div class="grow"></div>${SIGN()}${FOOT}</div>`;
+  return `<div class="pg"><div class="hd"><b>वार्षिक वेतन विवरण</b><i>आयकर गणना हेतु · पेज 1</i>कर वर्ष 2026-27 (मार्च 2026 से फरवरी 2027 का वेतन)</div>${empTable(f,nps)}${PROB()?`<table><tr><td>परिवीक्षा: नियुक्ति दिनांक ${dmy(joinD())} · स्टाइपेंड प्रथम वर्ष ${esc(f.q_p1)}%, द्वितीय ${esc(f.q_p2)}%, तृतीय ${esc(f.q_p3)}% · वेतनमान न्यूनतम ${n(num(f.q_pmin))}${askSteps().map(k=>{const v=f['q_s'+k],q=[0,f.q_p2,f.q_p3,100][k]+'%';return v==='none'||!v?` · ${q} का आदेश लंबित`:v==='ok'?'':` · ${q} वेतन ${MON[+v]} से`}).join('')}${ix(f.q_full)<12?' · 100% वेतन '+MON[ix(f.q_full)]+' से':''}</td></tr></table>`:''}${kramRow()}${mt}<div style="font-size:9.5px;margin-top:3px">कुल कटौती और शुद्ध वेतन में आयकर (टी.डी.एस.) नहीं घटाया गया है।</div>${sm}<div class="grow"></div>${SIGN()}${FOOT}</div>`;
 }
 const SLAB_NEW=[[0,400000,0],[400000,800000,5],[800000,1200000,10],[1200000,1600000,15],[1600000,2000000,20],[2000000,2400000,25],[2400000,Infinity,30]];
 const SLAB_OLD=age=>age==2?[[0,500000,0],[500000,1000000,20],[1000000,Infinity,30]]:[[0,age==1?300000:250000,0],[age==1?300000:250000,500000,5],[500000,1000000,20],[1000000,Infinity,30]];
@@ -696,7 +695,7 @@ async function savePdf(){
   }
 }
 $('mk').onclick=async()=>{
-  const msg=$('msg');flushDraw();if(!chosenReg()){msg.textContent='पहले ऊपर चुनें: नई कर व्यवस्था या पुरानी कर व्यवस्था। पत्रक में सिर्फ वही व्यवस्था आएगी।';$('reg').focus();$('reg').scrollIntoView({block:'center'});return}if(askOrd()&&S.f.q_s3===''){msg.textContent='पहले "वेतन" हिस्से में चुनें: परिवीक्षा समाप्ति का आदेश हुआ या नहीं।';$('q_s3').focus();$('stR_3').scrollIntoView({block:'center'});return}msg.textContent='पत्रक बन रहा है…';
+  const msg=$('msg');flushDraw();if(!chosenReg()){msg.textContent='पहले ऊपर चुनें: नई कर व्यवस्था या पुरानी कर व्यवस्था। पत्रक में सिर्फ वही व्यवस्था आएगी।';$('reg').focus();$('reg').scrollIntoView({block:'center'});return}const un=askSteps().find(k=>!S.f['q_s'+k]);if(un){msg.textContent='पहले "वेतन" हिस्से में चुनें: बढ़े हुए वेतन का आदेश हुआ या नहीं।';$('q_s'+un).focus();$('stR_'+un).scrollIntoView({block:'center'});return}msg.textContent='पत्रक बन रहा है…';
   $('sheet').innerHTML=sheetHTML();
   try{
     await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
