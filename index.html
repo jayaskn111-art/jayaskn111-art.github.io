@@ -182,6 +182,13 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 <p class="note" id="autoLine"></p>
 <div class="card" style="margin-top:14px">
 <b>मकान किराया भत्ता (HRA): पर्ची से मिलाएं</b>
+<label style="margin-top:10px">आप कहां रहते/पदस्थ हैं?<small>3 लाख से कम आबादी (जैसे गुना) 5%; 3 से 7 लाख (जैसे उज्जैन) 7%; भोपाल, इंदौर, जबलपुर, ग्वालियर 10%। पर्ची से मिला लें।</small><select id="q_loc">
+<option value="5">5%: गांव, कस्बा, छोटा शहर</option>
+<option value="7">7%: 3 से 7 लाख आबादी</option>
+<option value="10">10%: 7 लाख या ज़्यादा आबादी</option>
+<option value="0">0%: सरकारी आवास मिला है</option>
+<option value="x" hidden>अपनी दर या राशि भरी है</option>
+</select></label>
 <p class="note" id="hraNow" style="color:var(--ink);margin:8px 0 0"></p>
 <details id="hraBox" style="margin-top:4px"><summary>पर्ची में HRA अलग है? यहां भरें</summary>
 <p class="note">जिस महीने की पर्ची में राशि बदली, सिर्फ उसी महीने में नई राशि भरें; आगे के महीनों में वही चलती रहेगी। वेतन बढ़ने पर HRA कभी-कभी एक-दो महीने बाद बढ़ता है।</p>
@@ -477,6 +484,7 @@ function draw(){
     const g=[];C.R.forEach((x,i)=>{const l=g[g.length-1];if(l&&l.b===x.b)l.e=i;else g.push({b:x.b,s:i,e:i})});
     $('autoLine').textContent='इस वर्ष का मूल वेतन: '+g.map(x=>`${MON[x.s]}${x.e>x.s?' से '+MON[x.e]:''}: ${x.b.toLocaleString('en-IN')}`).join('; ')+`। DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${hraSlip(11)!==null?'पर्ची से':S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}।`;
   }
+  {const v=String(S.f.q_hraP);$('q_loc').value=['5','7','10'].includes(v)||(v==='0'&&!num(S.f.q_hra))?v:'x'}
   {const g=[];C.R.forEach((x,i)=>{if(!x.b)return;const l=g[g.length-1];if(l&&l.h===x.h)l.e=i;else g.push({h:x.h,s:i,e:i})});
    const typed=hraSlip(11)!==null;
    $('hraNow').textContent=g.length?(typed?'पर्ची से: ':S.f.q_hraP?`मूल वेतन के ${S.f.q_hraP}% से: `:'')+g.map(x=>`${MON[x.s]}${x.e>x.s?' से '+MON[x.e]:''} ${x.h.toLocaleString('en-IN')}`).join('; '):'मूल वेतन भरते ही यहां दिखेगा।';
@@ -499,6 +507,8 @@ function draw(){
 function readAll(){for(const id of [...P,...Q,...D])S.f[id]=getF(id);S.pen=$('pen_gpf').checked?'gpf':'nps'}
 function writeAll(){for(const id of [...P,...Q,...D])setF(id,S.f[id]);$('pen_gpf').checked=S.pen==='gpf';$('pen_nps').checked=S.pen!=='gpf'}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='p_aad'?undefined:v))}catch(e){}}
+// the place only sets the HRA %; the % field stays the single stored value
+$('q_loc').addEventListener('input',e=>{if(e.target.value!=='x'){$('q_hraP').value=e.target.value;if(e.target.value==='0')$('q_hra').value=''}});
 window.claude?.hot?.snapshot?.(()=>S);
 
 document.addEventListener('input',e=>{
