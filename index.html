@@ -253,7 +253,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 <label>दिव्यांगता छूट<small>स्वयं या आश्रित (पुरानी 80U/80DD)</small><input id="d_80u" type="number" inputmode="numeric" min="0"></label>
 <label>अन्य कटौती<small>ऊपर के अलावा, नियम अनुसार</small><input id="d_ovia" type="number" inputmode="numeric" min="0"></label>
 </div>
-<p class="note">GIS का बचत अंश 80C में गिना जाए या नहीं, यह अपने DDO से पक्का करके ही "अन्य 80C" में जोड़ें।</p>
+<label class="chk"><input type="checkbox" id="d_gisc"> GIS की कटौती को भी 80C बचत में गिनें (DDO न मानें तो टिक हटा दें)</label>
 </details>
 </div></section>
 
@@ -300,8 +300,8 @@ const MON=['मार्च 2026','अप्रैल 2026','मई 2026','ज�
 const KEY='aaykar_saathi_2627_v3';
 const P=['p_name','p_post','p_uid','p_office','p_ddo','p_jsk','p_pan','p_pran','p_aad','p_age','p_code','p_mob','p_place','p_tan','p_bank','p_ifsc'];
 const Q=['q_ko','q_s1','q_v1','q_s2','q_v2','q_join','q_pda','q_b1','q_b2','q_bm','q_km','q_kb','q_d1','q_d2','q_dm','q_d3','q_dm2','q_hra','q_hraP','q_oth',...Array.from({length:12},(_,i)=>'q_h'+i)];
-const D=['d_arrK','d_rel','d_80e','d_80g','d_80tta','d_80u','d_arr','d_arrEe','d_arrEr','d_oinc','d_eePct','d_erPct','d_gpf','d_gis','d_ptax','d_ptm','d_tds','d_rent','d_metro','d_lic','d_ppf','d_tui','d_hlp','d_o80c','d_vnps','d_m1','d_m1s','d_m2','d_m2s','d_hli','d_ovia','reg'];
-const DEF={p_pran:'',p_aad:'',q_ko:'',q_s1:'',q_v1:'',q_s2:'none',q_v2:'',q_join:'',q_pda:true,p_jsk:'',p_code:'',p_mob:'',p_place:'',p_tan:'',p_bank:'',p_ifsc:'',d_arrK:'0',d_rel:'0',d_80e:'0',d_80g:'0',d_80tta:'0',d_80u:'0',p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'0',d_ptax:'2500',d_ptm:'2',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:''};
+const D=['d_arrK','d_rel','d_80e','d_80g','d_80tta','d_80u','d_arr','d_arrEe','d_arrEr','d_oinc','d_eePct','d_erPct','d_gpf','d_gis','d_gisc','d_ptax','d_ptm','d_tds','d_rent','d_metro','d_lic','d_ppf','d_tui','d_hlp','d_o80c','d_vnps','d_m1','d_m1s','d_m2','d_m2s','d_hli','d_ovia','reg'];
+const DEF={p_pran:'',p_aad:'',q_ko:'',q_s1:'',q_v1:'',q_s2:'none',q_v2:'',q_join:'',q_pda:true,p_jsk:'',p_code:'',p_mob:'',p_place:'',p_tan:'',p_bank:'',p_ifsc:'',d_arrK:'0',d_rel:'0',d_80e:'0',d_80g:'0',d_80tta:'0',d_80u:'0',p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'0',d_gisc:true,d_ptax:'2500',d_ptm:'2',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:''};
 for(let i=0;i<12;i++)DEF['q_h'+i]='';
 const SAMPLE={pen:'nps',f:Object.assign({},DEF,{p_name:'जयदीप रघुवंशी (उदाहरण)',p_post:'प्राथमिक शिक्षक',p_office:'शासकीय प्राथमिक विद्यालय',q_b1:'36200',d_arr:'0'}),ov:{}};
 const $=i=>document.getElementById(i);
@@ -441,7 +441,7 @@ function calc(){
   const gti=Math.max(0,salO-hli+oinc);
   const npsAll=ee+num(f.d_vnps);
   const n1b=Math.min(50000,npsAll);
-  const c80=gpf+(npsAll-n1b)+num(f.d_lic)+num(f.d_ppf)+num(f.d_tui)+num(f.d_hlp)+num(f.d_o80c);
+  const c80=gpf+(npsAll-n1b)+num(f.d_lic)+num(f.d_ppf)+num(f.d_tui)+num(f.d_hlp)+num(f.d_o80c)+(f.d_gisc?gis:0);
   const d123=Math.min(150000,c80);
   const d126=Math.min(num(f.d_m1),f.d_m1s?50000:25000)+Math.min(num(f.d_m2),f.d_m2s?50000:25000);
   const tta=Math.min(num(f.d_80tta),age>0?50000:10000);
@@ -640,7 +640,7 @@ function taxPage(reg,C){
       ['15','अब तक काटा गया आयकर (टी.डी.एस.)',C.tds],
       ['16','शेष देय (+) / वापसी (−)',X.bal,'t']];
   }else{
-    const parts=[[nps?'एन.पी.एस. कर्मचारी अंश (शेष)':'जी.पी.एफ.',nps?Math.max(0,C.ee+num(f.d_vnps)-C.n1b):C.gpf],['जीवन बीमा',num(f.d_lic)],['पी.पी.एफ.',num(f.d_ppf)],['बच्चों की ट्यूशन फीस',num(f.d_tui)],['गृह ऋण मूलधन',num(f.d_hlp)],['अन्य',num(f.d_o80c)]];
+    const parts=[[nps?'एन.पी.एस. कर्मचारी अंश (शेष)':'जी.पी.एफ.',nps?Math.max(0,C.ee+num(f.d_vnps)-C.n1b):C.gpf],['जीवन बीमा',num(f.d_lic)],['पी.पी.एफ.',num(f.d_ppf)],['बच्चों की ट्यूशन फीस',num(f.d_tui)],['गृह ऋण मूलधन',num(f.d_hlp)],['समूह बीमा (GIS)',f.d_gisc?C.gis:0],['अन्य',num(f.d_o80c)]];
     L=[['1','कुल वेतन (एरियर व एन.पी.एस. शासन अंश सहित)',C.gross],
       ['2','मकान किराया भत्ता छूट',C.hraEx],
       ['3','मानक कटौती (धारा 19)',C.sdO],
@@ -649,7 +649,7 @@ function taxPage(reg,C){
       ['6','गृह ऋण ब्याज, स्वयं निवास (धारा 22, 2 लाख तक)',C.hli],
       ['7','अन्य स्रोतों से आय',C.oinc],
       ['8','सकल कुल आय (5 − 6 + 7)',C.gti,'t'],
-      ['9','धारा 123 बचत (सीमा 1,50,000)',C.d123],...parts.map(([a,v],k)=>['('+'कखगघङच'[k]+')',a,v,'s']),
+      ['9','धारा 123 बचत (सीमा 1,50,000)',C.d123],...parts.map(([a,v],k)=>['('+'कखगघङचछ'[k]+')',a,v,'s']),
       ['10','धारा 124(1) एन.पी.एस. शासन अंश (14% तक)',C.d124_1],
       ['11','धारा 124(3) अतिरिक्त एन.पी.एस. (50,000 तक)',C.n1b],
       ['12','धारा 126 स्वास्थ्य बीमा',C.d126],
