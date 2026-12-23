@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>शिक्षक आयकर साथी 2026-27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#fff;--rose:#ff8fa3;--dusk:#8f7aa8;--panel:#26172d;--line:#3d2a46;--soft:#cdbfd8}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{font-family:"Inter Tight","Noto Sans Devanagari",sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,6vw,46px)}
+h2{font-size:22px;margin-bottom:6px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+.top{background:linear-gradient(160deg,#2a1531,#1a0f1f)}
+.top p{color:var(--soft);margin:8px 0 0;max-width:62ch}
+.top .by{display:flex;align-items:center;gap:10px;color:var(--rose);font-weight:600;margin-top:10px}
+.top .by b{color:#fff;font-weight:600}
+.av{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--rose);color:#1a0f1f;font-size:20px;font-weight:700;overflow:hidden;border:2px solid #fff3}
+.av img{width:100%;height:100%;object-fit:cover}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px);position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border:1px solid var(--line);border-radius:20px;font-size:14px}
+.nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+section{border-bottom:1px solid var(--line)}
+.hint{color:var(--soft);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px 14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft)}
+label small{color:var(--dusk);font-size:13px}
+input,select{font:16px Inter,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+input[type=file]{padding:8px;flex:1 1 220px}
+input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--rose)}
+.chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);min-height:44px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg label{flex-direction:row;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;color:var(--ink)}
+button{font:600 16px Inter,"Noto Sans Devanagari",sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+button.main{background:var(--rose);color:#1a0f1f;border-color:var(--rose)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+h3{font-size:17px;margin:22px 0 10px;color:var(--rose)}
+.scroll{overflow-x:auto}
+table.m{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+table.m th,table.m td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;white-space:nowrap}
+table.m th:first-child,table.m td:first-child{text-align:left}
+table.m th{color:var(--soft);font-weight:600}
+table.m input{min-height:38px;padding:6px 8px;text-align:right;width:92px}
+table.m input.ov{border-color:var(--rose)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card.win{border-color:var(--rose)}
+.card .big{font:300 clamp(34px,7vw,48px)/1 "Inter Tight",sans-serif;margin:8px 0}
+.card dl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin:10px 0 0;font-size:14px}
+.card dt{color:var(--soft)}.card dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.verdict{font-size:20px;margin:0 0 14px}
+.verdict b{color:var(--rose)}
+.bar{height:12px;border-radius:6px;background:var(--line);margin:6px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--dusk)}
+.card.win .bar i{background:var(--rose)}
+.dock{position:fixed;left:0;right:0;bottom:0;background:#120a16;border-top:1px solid var(--line);padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));display:flex;gap:14px;justify-content:space-between;align-items:center;z-index:6;font-size:14px}
+.dock b{font-size:17px}
+.dock .w{color:var(--rose)}
+@media (max-width:420px){.dock{gap:8px;font-size:14px}.dock b{font-size:15px}.dock .w{display:none}}
+#out img{width:100%;max-width:794px;display:block;margin-top:12px;border-radius:6px;background:#fff}
+.note{font-size:14px;color:var(--soft)}
+details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px;display:flex;align-items:center}
+.src li{margin:4px 0;font-size:14px}.src a{color:var(--rose);overflow-wrap:anywhere}
+/* A4 sheet, kept off screen and rendered to an image */
+#sheetHost{position:absolute;left:-12000px;top:0}
+#sheet{width:794px;min-height:1123px;background:#fff;color:#000;padding:30px 34px;font:12px/1.32 "Noto Sans Devanagari",Arial,sans-serif;display:flex;flex-direction:column;letter-spacing:0}
+#sheet .hd{text-align:center;border:2px solid #000;padding:8px}
+#sheet .hd b{font-size:19px;display:block}
+#sheet table{border-collapse:collapse;width:100%;margin-top:8px}
+#sheet td,#sheet th{border:1px solid #000;padding:2px 4px}
+#sheet th{background:#eee;font-weight:700}
+#sheet .n{text-align:right;white-space:nowrap}
+#sheet .t{font-weight:700;background:#f4f4f4}
+#sheet .grow{flex:1}
+#sheet .sign{display:flex;justify-content:space-between;margin-top:26px;font-weight:600}
+#sheet .foot{font-size:10.5px;margin-top:10px;color:#222}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>शिक्षक आयकर साथी 2026-27</h1>
+<div class="by"><span class="av" id="av"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCACgAKADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD05UqQJUqpUgSvtkz82sQbaQrhST2qyUwKpXd1HDEQTzVpkNamVfX5jLKG2qoJZvQf414P438R6rr2rtpls7w2sLHKlidxzgbsHrkHj2Neo6trdvHb3u4gvGpbyyygtg+5+lfO76x9k1wXxXMijcoA/iBPBwen+FcGJqbRvue3l9DebWw3Ud4v0027nihdQQDsHXJGOOT35Pcc0Q3xEZicvDKCTvx2xwy+jAisYzSXlyWMYUSHhDzj8fSoVu42lMdwrmMZ+6eV/wAa8OUtbo+oirxszqbfxLryz7H1q6uEzjMh8xWAGOhzmrl34y157ZLRtbvY0iG3CudrA+vNcaG8ibaG82E8h4z19/Y1pyJFPpbMkh89mUKcfeAPBH54NP2011J+r0nvFGxFfteoyT36vJId2dh3Z9AcHApf7RmtZDFHrF4qISAinOB6dK561N1GVY3kkXfGBk+uCR2qW6lt0belzLORxuMhAJ9B0zU+0n3KdGna3KjtNN1u9sgH+3XEsLcrHcKWXHt3/Kuoj1/T7u3AR/JlwcwvnjHXB715FDPHdM6mR1uDxtd8kY9Ce1TwTQgrb3OYhnJJJxx9f51hOmp69S1FI9Uiv4hIsiMCueCO9dNbzrcQZXgsK8cF3e2l1HHC0RiPKgDAf3yOPSvR/DusWN5GIIpQJ0GTGx5+o9RXRh8OqjUbnm4ypKiuZI2hDsOC2a1rGCNutUzG8jZC9a0rOF1HORX09KmoKyPkKtR1JXZbMCqOBUTJirm35aiZcmtjFHcqtPJA60gqlqkz22nzzJjdHGzDd0yB3rGxqtXYZqWpW9navLNKkUajLO7AAV4x4n+I0Ul+9ppDLcxKvzyAnBPp9K4jxX4h1C+uLiHULn7fKkvzTeYVjT0VI8Y/4EQfXiuWjuAsQZ5gqAHaMZ/p/jXlYjGNe7A+lweWR+OrqXtR8Q3LXkkyCISyjDMsCnI6Y5z1rk7t0YFo1I55HpVya/lYvgI6Du6A498Vnnzp5BjYu7oNuK8yVRy3Z7caUY6RQ+wuxbXazFQwwRj6nrUMv7yUuFCjJPA/Wum0vwXe3iCRsxqcEZHX29q62H4YSkI8swxgZUAkj8BXLKvCO7OyGHqS6HlscDyMFRTub1Jrb06IOVivAyCMhgcfeA6j8u9eqWngC3jTc9uswBOAuUb8eoP6ViX/AIGe1vVls4ps9Gjb+IHg1msTBuxo8LNK5xt1bS3M8r2ZUMr4ZRyknuQTgN2461Vfw9quzzBYSwA8EN938Q3b8TW7baRJFrFv9kS8Q4IlRADIMHqFb7wx1HPSvTNJ/s+O0SFS97KeFVR5k2fdQOMfgBUzxHLsVDDc2+h4HNFPG6x+QFKnIIBHPr1qyJTcJbAgl13OW9iuMV3+t6dBdzzi22gsWUMvCswxux7DOMjqQa4aSNYbg78AKcBSeeO341tCpzq5hUpODJbG5/0N7QyFfKPmxHsvbH06c9qtWt5ewXkd3HNIsrHcjuc8jsf8apW9vDHBJJOcRMNgPc8jP+fpVgYjtFSaRQd5kVguSFOOQev/AOqtoyad0c8oqStLY958G+JtP8RW5jVTDewgCWFvX1HqK7RY1A4FfNeg6u9rr9pfWzKtzGwD+WcLInfj8O/rX0rZzR3dpFcRMGjlUMpHoa+jwlf2sdd0fGZhhPq87x2YxlqFgavGOoZI8V3M8tHZqpqO4iV4SHUFTwQe4q2q+1LLCGjPFYuRtGDPi3xfBJB4g1GFpU8qO9lCxIcbTkdu3H8q5m5uMREO2eCFH16mu0+J8Bs/iTqFrHhgrbuR1JHJOK8/uNzuTtO0cV8zV0mz7yg704s3LewS8toxByzAbvqT+gAAzXceHvCsEE4/deY4HL9yfxrE8C2LSzTSuBuG1QrjOQfb6j9K9n0XTVto0ALNgfeb+VeNia7T5Ue9hcOmudjtH0DYEcoSo6A/Wuwt9LTZgKMUtp5aRgYwetacUyAc4ry3K7PUSsVF0tcbeq+gqRtDhMZ3IMGtKOZMjHNTS3QSPgUXsBzEHg7STAsd9ZQ3BVmYEjgZYtx6HmpT4Q0H+K0aRehjeeRkI9CC2CPY1qeazN8o4pjO3PP5VSmyHFdjzL4k+Fb7UbKI6Nbh2i+TyYwAAuO2O/AwK8ZvfB99FpMt/Nv+0wHL2tx8j7R6A8ke4r6pllUE5YH2zVeZrC+haC+t4ruFuqTxhwfzFdVKu4qxyVqMZanzLqXhyRtOtNQt43OkXijyroLlY3xja2BxzkH/AOtXIbZ4p2hkK7kJBVm5/Cvq3/hBtHgma60WSTTVfiS2iw0Ev1jbIB9xXnPxM8MWsiDUYYlWVCBIQuC6+p9812U693ynBVoWV0eVWcZW785MqWyfr7fnXv8A4O1eIeEtOjTO4IVweTnJrwSGJra4WMxuV3AZR8Ed+hzXsPwygS4a1gRWkHJOM/Lk161HESo3kjw8Xho10os9JtzdXDbUjIz3Iq1JpGqbN4UMp9K9J0rw5DFbq5jBz7V0KadbLEEMQxVrMqt9Tm/seicQoqXb8hFNWpVGa9ts+ZR8jfGWzNn8VLuUweWl3Gsm4n7/AMuMivNYIxPc28WcK8iBl9B/k19H/tDaFFPoFjranZNbyGEnHBVueT7EfrXz3o0f2zVrSNVO7zUU44HJrwMUuWUj7PL5qpTj9x7foOkW1taJJHCqs3JOOTXVwyxRRjcQBXKahrdromno8oY/L8qr1PpXGy+OtUldvs9sir1DsT/LFfOxpSqO59W6saase2xXMeB84GfU1oRTDIGc5r5+XxL4muHV99xgcKFUKv0xXY6Brmtble7clWAGSOn6VM6DWo4V1LQ9mtV3MhI4yDnNWiqvIzOh2Nngdq56z1tFt9xPzdcHHH41o22oPLEWRQSDkmuKVPme5vfqFzKls20568AdTWDrPiO1sIkIaMsw6PwM/wB0ep9hmpdVvwFcyttXGck4wfWuEvYIL2cyl2UKCocnGAfT0rppqPUzm59Bt/8AEWxiuCkwYHP8K8D86oDx/ZyvtRJk7iTgD/69SWvhjwtNJ/pDxyOe2ecenFX5PCHhs7RaQxQsegRsZ/OupKkcbVY2tD8Z6dfKkLXcaTHorHG/6c9farWt2MOq2EsTfdkUjI7Z71w9z4RSB2kid9vXapOTXT+GruaW0+x3SMGTgZ9KiSS96DHFt+7M8K1e0uLC8a3lUh4JGjY9eh/+t+te4/AOD7QZFkQYWTCt681538SbUw646mP5ZolfPqQTXrn7PunqunRXW0rvlZuTmvXhNuF0ePVgoysz6cggRbZRjtSmBM5xTlcLEoz2pC9YXNUjzZakBqPtSg4r6nmPzpI4P4s+Hm8Q+A7qCNWaS3InVUGWbHYV8weArX/ipUSWPmPfJtPHzKDx+Ga+2pFDxkEAjpg18vzeGX8O/GbULNUItzDJdQnHGxsD+ZNeTmC9xyR9PklS8/Zv1Gatbzanr3ljIjtwFChQRkjnNbFvpul6cizXTIWbohTO4+wqSOGOCWa5KZkZixNc673Wo6x5MbyQRO2JbsLkhf7qf4184pN6I+25EtZas6G/8Q+HbFAl0ltb4GQJXVDj/dGTVFPEOmXuVtdjjpmKTkfgetUdW8Gw2F8upeGbyGcSoFIn2M6MMckSAg5I/p0rX0PQ/wCzdDvoL+3jv7i/lV2klbcI8LwQeu7nr9BVuMbbijKTewltq93bXSBv3lvIcK5JyPqK7fS707VcgnI78ZrgjaGO4jtUkaRIzkbiTj2Gea7qxQpbpx0GK4Zb6HclpqQ60Zry5hiXAHXn1rk5LC+1HU/IilhEaSiIyyuBGh74GcsfpwK7eaISjnhl6HoRUP2GJ2zJGpOOuK0g0jN6qx53428MXWh6jbu97qF1ps0I5gn8j95nkZAIHGOoPX2qHw5o3iO8t7/U7XU7i306H/UQX0n2gSt12gnrgcEjHP5V6omkl1KpLtU4+UH+lWE0aQBd77gOME11e0VrWOT2Tve5w2j3eqPIEnsnjyPuDLJn/YPYf7J/Curs4GkmWcRbWX2xittVitYuYgccEcc1WW5LS/KCq+hFYO19C9bHn3xS0sz6LFqSLlrZtjn/AGG7/gcfnXTfDXVn0Dw9YMIjsaPccdea0NYtINS0q5sphmOeNkYfUf5/Kq+lWcOk6dp8F5IsjyFY+P4jgdK9DD14QjyzPKxWHqVJc1M76b4mRABUEq+7LiiP4kIf+WxFXF8M2s1qcxoRj0rGHhSNbggIuPpXYnRfQ861ddTpNxxRupgYFQRRmvZbPjVEk38V5344s7STV7LUo/LNyI3gcggnbkEAj8K7q5DNaSrGcOUOD74rxeKW6N3cx3hG5H4I4JHvXk5hX5YeztufS5JhOep7ZP4f1LT2sUsQRjjPXjtU0WmRuiqIwABgYHSn24CkE4+arYAIGwkZ7etfN3PvUmVf7HtjIDK3vUF48McZhtEycY3elW5A7DAJ5qFoWht3lKkrjk9cClzMvlMzTbBZNSTcCwBya7+001Wi3AYT1xxXIveadoOnjUNTvYrSN2AMkrBRz0FdJZatBPZpLb3CSROu5WRsgj1BpRV9wbJLyyxKDEAcCmRxQyw5jykg4K+hrDufHVlY6ikEtjfPas3lm9ji3xKffByB74xW80sUjxXNuy4l7r0I7GtLIwdyszyx8gDOOCMimm4vGGPtLjHoRV+WJSoJIJ61CLcAk+9Z6rQtJFeKF3k/eyMSeeWzWikMYUq2M470iRhVxgEnsaTdgE4z34q0ZvUo3iBc46dxUulWdvdyWzy4ZopSrE87R1AHpUVwwO7sPc1Y8G28V34snhuEEkL2u7bkjDK2AePZquK5mkYTbjFtHp9tLB9nwrjpxWXdXCxyEjrWlHp9pEMJDgf7x/xpH02yk+/Bn/gR/wAa9JaHkHPWlwHiHNT7q5/TLkkAE1ubuM19Ez4ZIk3cV5b4rtlsfEhMa7VnUyD8xmvTs1xPj+HNhaXm3mKXaT6BhXm4+mpUr9j3cmrOniOXpLQ5iCYn61pwuM5965+2cd8ke1a0UoAyy/nXyrVmfoaehqRxrsyW47n1pLoo8RhYZX+L/CsybUVReTyRmsy81YrEEGSTzxxTSYnJLch10C4WBbqyivIochd7dM+3r70aTDbyK5LPBEP+WcZwD/n2qorTXKMTkg89a0bceXYGKF0809QzAH/9VbJJaMwcpS1iW5ooRaiOO4KxFc7R2/CptOmtLcKBPPIUxhZW+X8MVSt4hBAFun+c5IVRkirENtYTPtWdVf8AuP8AL/Oq91kWnHfY6qK9jmUc4yOPUVJFcISen41zYRbZxnj3/GpVuWVslmJ9elLkuSqvQ6PfyM49qidwXK8ZPtzWct3kAEAYpzTZYbSCRUlNj5Dj5yeOv5Vp+BQP+EukPpbSdPqtYE0vBOOfpW74Bbd4qk9fsz5/Naun8SMa3wM9Sooor0TyjyfT5dkoBNdVE4aMGuJjfZIDXT2U26IV7zZ8coF9pMVyfjdjL4deJTyTu/LmuikkrJ1WzTUbQwl9rDkHFceIvKm1Hc9DBctOtGUtjzKxkyBz+fetBpQkYG7BGelY4jeyvJ7OU/PCxQ88celWGkLA54z+lfLTVnY/QYSvFNDZ5GkPUYAycdqguHto8yTyKB0BNLLJ5fUA5HGe9UWt4rqYmddy5ye+ataIzeshq62k0hhtVd4l6mJcl/oaPt8rxsg0q8DhvlOFx/OtS30uzRAUUIoIwF4FbMEGnxId9yBx029KE49DpTsc0mpakuHXSLiRwMfM69fzqT7Vr9xkXGjRovQZlDH+VdAk2mqSXaQleeMDIq+txpzxgAsS3Zj1q1bqRKS6M4kajq1pmM2buh6fNu2/lWtZ6uJyFeIxtjG0/wD1+a3y9kY3VFQeoC4rBu7WF3MsSbB0GKpW6HLN3eprW82/owwOCTVvzcE5yAB8vrXO2k5Q7WP14rRWcFT83Ss5bjWxedt0Y+Ynsa6D4eyFvF8gJ62shx+K1yMtwAh+mK6D4ZyNJ42k/urZyf8AoS06Xxozq/Az2eiiivSPKPETJhxXR6dNmMc1yLy89a3NLnyoGa9hs+XUdTblkqs0nbNJK/FVmfnrWNzVI4nxhaG31KPUo1/dzDY5HZh0P5VhpOu3JGSfQ16DqsEN3p8ttOMo4x9D615VOJbO5eB+WjOM+o7GvDxcEqmnU+sy2s5UuV9CzPPuxuPOQMd8Usc8ZX7oHbg1lSTbn3DoadG7bsnOfTHSudxuj0FOzOgSXHG7p3pjszNwxyT2qC0PmhsYyB175rShRQrOqhivX1PpURvFm0rSRWW3mbCpuc+g61PHHcKVjYPGB+tbSW4EayKo+Zc9e9EpV02kc+nXHvW3xGGxl72Tl3JPrnrVaWc4K5wM9q0p4U2/IPlzjNYt0oQkA554pqNiJT7CJN+8+Uceg4q1HcEkZOP6Vk7iG9fXirCyhVBJxWNR2Lp3aL01wShH6V1PwkuGb4gXVswPFnI36p/jXG2Sm/vFjT/Vg4J9fatS08a2fgf4gTXb6SLsyWmz92+xjnHOTkYG3piphNRalLYmqnKLSPpWiuW0bxeNXsIbs6XJbeaobY0oYjP4U+88VvY3HlS6U5U/dcTDDfpXXSxlCrP2cJXZ5lSnKnHnmtDxUajA/IcVuaVeR8fOK8VttQusAeZmt+y1m6gAOc/jXp/XI9T5/wBg+h7Q0ykcEGoGlAPJrzaHxe68SZzTLnxfKOUBap+tQK9lI77UJ1FsTuFed30Zvr4KrYfOFJ6Ug8QXV8hRUatXw7o93qN8JWGyNDudz2H+NfPZniFzKcT6nJ4JRlGZx0wdSQQVIJyKmtpF8vIHzqenatfXLBbfWLqJeUEjDn68fpisUwbG3oSpx1/xreE00jplFpmnbyFMsvDMOmOtacNxhcqACeoz0rnfMmxwgLHuDjP51NHLegkiDj/eFNlRfc62HUiIwjbeR19qgbUG80kFRg9653zL3cCI1VR0G6mSTXu7IWIcY+//APWpcw3Y25792wqvgAY9j/jWfNcYRtxAA+b8RWa0lwzfOU/4DmmFJZTgsWFPmZDiSPdDPy/zqe2t7i9f5iVj7mpLTTS5Bf7tdLY2SsgwNsQ4471NurKXZFjR7SO2jE23agGE9/U1zerW8GteNNOsGTeUfe5HUKOSD7Guj1DUYbO2d5HCRxqWJ6AAUeAtEluJJPEN9GRcXnzRqw5jj6j8Tx+lcmKrxpUpSfyHyttJHpmnbUhRI1wAMfStW7tReae6EAsoyvrmqNtHsIAWteNtkeW7CvjlXdOanHdHRKmpRcX1P//Z" alt="जयदीप रघुवंशी" width="44" height="44"></span><span>प्रस्तुति: <b>जयदीप रघुवंशी</b></span></div>
+<p>अपना वेतन और कटौतियाँ भरें। नीचे पुरानी और नई कर व्यवस्था दोनों का टैक्स तुरंत दिखेगा, और A4 आयकर गणना पत्रक बन जाएगा। आपका भरा हुआ डेटा सिर्फ आपके फोन के ब्राउज़र में रहता है।</p>
+</div></header>
+
+<nav class="nav" aria-label="भाग">
+<a href="#vivaran">1. विवरण</a><a href="#vetan">2. वेतन</a><a href="#katauti">3. कटौती</a><a href="#parinam">4. परिणाम</a><a href="#patrak">5. पत्रक</a>
+</nav>
+
+<section id="vivaran" class="band"><div class="wrap">
+<h2>कर्मचारी विवरण</h2>
+<p class="hint">पहले से भरा डेटा सिर्फ उदाहरण है। "सब खाली करें" दबाकर अपना भरें।</p>
+<div class="grid">
+<label>नाम<input id="p_name" autocomplete="off"></label>
+<label>पदनाम<input id="p_post" autocomplete="off"></label>
+<label>यूनिक आईडी / कर्मचारी कोड<input id="p_uid" autocomplete="off"></label>
+<label>कार्यालय / विद्यालय<input id="p_office" autocomplete="off"></label>
+<label>आहरण संवितरण अधिकारी (DDO)<input id="p_ddo" autocomplete="off"></label>
+<label>PAN <small>(वैकल्पिक)</small><input id="p_pan" autocomplete="off" maxlength="10" style="text-transform:uppercase"></label>
+<label>आयु<select id="p_age"><option value="0">60 वर्ष से कम</option><option value="1">60 से 79 वर्ष</option><option value="2">80 वर्ष या अधिक</option></select></label>
+<label>कर वर्ष<input value="2026-27 (1 अप्रैल 2026 से 31 मार्च 2027)" disabled></label>
+</div>
+<div class="row"><button id="clearAll" type="button">सब खाली करें</button><button id="sample" type="button">उदाहरण भरें</button></div>
+</div></section>
+
+<section id="vetan" class="band"><div class="wrap">
+<h2>वेतन (मार्च 2026 से फरवरी 2027)</h2>
+
+<p class="hint">सिर्फ मूल वेतन और एरियर भरें। वेतन वृद्धि, DA, HRA, NPS अपने आप लग जाते हैं; अलग हों तो नीचे "और जानकारी" खोलकर बदलें।</p>
+<div class="seg" role="radiogroup" aria-label="पेंशन योजना">
+<label><input type="radio" name="pen" id="pen_nps" value="nps"> NPS (नई पेंशन)</label>
+<label><input type="radio" name="pen" id="pen_gpf" value="gpf"> GPF (पुरानी पेंशन)</label>
+</div>
+<div class="grid" style="margin-top:14px">
+<label>मूल वेतन (मार्च 2026 का)<input id="q_b1" type="number" inputmode="numeric" min="0"></label>
+<label>इस वर्ष मिला एरियर (कुल)<small>DA/वेतन एरियर, न मिला हो तो 0</small><input id="d_arr" type="number" inputmode="numeric" min="0"></label>
+<label>अब तक कटा आयकर TDS<small>न कटा हो तो 0</small><input id="d_tds" type="number" inputmode="numeric" min="0"></label>
+<label>क्रमोन्नति/पदोन्नति किस महीने से<small>न मिली हो तो "कोई नहीं"</small><select id="q_km"></select></label>
+<label>क्रमोन्नति के बाद मूल वेतन<small>वेतन पर्ची या आदेश से भरें</small><input id="q_kb" type="number" inputmode="numeric" min="0"></label>
+</div>
+<p class="note" id="autoLine"></p>
+<details id="adv"><summary>और जानकारी: वेतन वृद्धि, DA, HRA, महीनेवार तालिका</summary>
+<div class="grid">
+<label>वेतन वृद्धि के बाद मूल वेतन<small>खाली छोड़ें तो 3% जोड़कर निकटतम 100 तक</small><input id="q_b2" type="number" inputmode="numeric" min="0"></label>
+<label>वेतन वृद्धि किस महीने से<select id="q_bm"></select></label>
+<label>DA % (मार्च 2026)<input id="q_d1" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>नया DA %<input id="q_d2" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>नया DA किस महीने से<select id="q_dm"></select></label>
+<label>उसके बाद DA %<input id="q_d3" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>वह DA किस महीने से<select id="q_dm2"></select></label>
+<label>HRA मूल वेतन का %<input id="q_hraP" type="number" inputmode="decimal" min="0" step="any"></label>
+<label>या HRA मासिक राशि<small>% खाली हो तब लगेगी</small><input id="q_hra" type="number" inputmode="numeric" min="0"></label>
+<label>अन्य भत्ते (मासिक)<small>विशेष/वाहन आदि</small><input id="q_oth" type="number" inputmode="numeric" min="0"></label>
+<label>एरियर पर NPS (कर्मचारी अंश)<small>खाली = एरियर का NPS %</small><input id="d_arrEe" type="number" inputmode="numeric" min="0"></label>
+<label>एरियर पर NPS (शासन अंश)<small>खाली = एरियर का शासन %</small><input id="d_arrEr" type="number" inputmode="numeric" min="0"></label>
+<label>अन्य आय<small>बैंक ब्याज, FD ब्याज आदि</small><input id="d_oinc" type="number" inputmode="numeric" min="0"></label>
+</div>
+<p class="note">DA की पहले से भरी दरें (मार्च 55%, अप्रैल से 58%, नवंबर से 60%) एक शिक्षक की IFMS वेतन रिपोर्ट से मिलाई हैं; अपनी पर्ची से मिलाएं। 12 वर्ष सेवा पर क्रमोन्नति मिली हो तो उसका महीना और नया मूल वेतन भरें। HRA 5% और वृद्धि जुलाई से मानी है (नियम में 1 जनवरी या 1 जुलाई); आपकी अलग हो तो बदलें।</p>
+<h3>महीनेवार तालिका</h3>
+<div class="scroll"><table class="m" id="mt"><thead><tr><th>माह</th><th>मूल वेतन</th><th>DA %</th><th>DA</th><th>HRA</th><th>अन्य</th><th>कुल</th></tr></thead><tbody></tbody></table></div>
+<div class="row"><button id="resetOv" type="button">तालिका के बदलाव हटाएं</button><span class="note">गुलाबी किनारे वाले खाने आपने खुद बदले हैं।</span></div>
+</details>
+</div></section>
+
+<section id="katauti" class="band"><div class="wrap">
+<h2>कटौतियाँ</h2>
+<p class="hint">NPS 10% और शासन अंश 14% अपने आप लगते हैं। LIC, ट्यूशन फीस जैसी बचत हो तो नीचे खोलकर भरें; ये सिर्फ पुरानी व्यवस्था में काम आती हैं।</p>
+<details><summary>वेतन से कटौती: NPS/GPF, GIS, व्यवसाय कर</summary>
+<div class="grid">
+<label id="l_ee">NPS कर्मचारी अंश % <small>(मूल+DA का)</small><input id="d_eePct" type="number" inputmode="decimal" min="0" step="any"></label>
+<label id="l_er">NPS शासन अंश % <small>(मूल+DA का)</small><input id="d_erPct" type="number" inputmode="decimal" min="0" step="any"></label>
+<label id="l_gpf">GPF अंशदान (मासिक)<input id="d_gpf" type="number" inputmode="numeric" min="0"></label>
+<label>GIS / समूह बीमा (मासिक)<input id="d_gis" type="number" inputmode="numeric" min="0"></label>
+<label>व्यवसाय कर (वार्षिक)<input id="d_ptax" type="number" inputmode="numeric" min="0"></label>
+</div>
+</details>
+<details><summary>बचत और छूट (केवल पुरानी व्यवस्था)</summary>
+<div class="grid">
+<label>किराये के मकान का वार्षिक किराया<small>HRA छूट के लिए</small><input id="d_rent" type="number" inputmode="numeric" min="0"></label>
+<label class="chk"><input type="checkbox" id="d_metro"> मुंबई, कोलकाता, दिल्ली, चेन्नई, हैदराबाद, पुणे, अहमदाबाद या बेंगलुरु में किराये पर</label>
+<label>जीवन बीमा प्रीमियम (LIC)<input id="d_lic" type="number" inputmode="numeric" min="0"></label>
+<label>PPF जमा<input id="d_ppf" type="number" inputmode="numeric" min="0"></label>
+<label>बच्चों की ट्यूशन फीस<input id="d_tui" type="number" inputmode="numeric" min="0"></label>
+<label>गृह ऋण मूलधन वापसी<input id="d_hlp" type="number" inputmode="numeric" min="0"></label>
+<label>अन्य 80C बचत<small>NSC, सुकन्या, ELSS, 5 वर्ष FD</small><input id="d_o80c" type="number" inputmode="numeric" min="0"></label>
+<label>स्वैच्छिक अतिरिक्त NPS जमा<input id="d_vnps" type="number" inputmode="numeric" min="0"></label>
+<label>स्वास्थ्य बीमा: स्वयं/परिवार<input id="d_m1" type="number" inputmode="numeric" min="0"></label>
+<label class="chk"><input type="checkbox" id="d_m1s"> स्वयं या पति/पत्नी वरिष्ठ नागरिक</label>
+<label>स्वास्थ्य बीमा: माता-पिता<input id="d_m2" type="number" inputmode="numeric" min="0"></label>
+<label class="chk"><input type="checkbox" id="d_m2s"> माता या पिता वरिष्ठ नागरिक</label>
+<label>गृह ऋण ब्याज (अपना रहने का मकान)<input id="d_hli" type="number" inputmode="numeric" min="0"></label>
+<label>अन्य कटौती<small>शिक्षा ऋण ब्याज, दान, बचत खाता ब्याज आदि, नियम अनुसार</small><input id="d_ovia" type="number" inputmode="numeric" min="0"></label>
+</div>
+<p class="note">GIS का बचत अंश 80C में गिना जाए या नहीं, यह अपने DDO से पक्का करके ही "अन्य 80C" में जोड़ें।</p>
+</details>
+</div></section>
+
+<section id="parinam" class="band"><div class="wrap">
+<h2>परिणाम</h2>
+<p class="verdict" id="verdict"></p>
+<div class="res">
+<div class="card" id="c_old"><h3 style="margin:0">पुरानी व्यवस्था</h3><div class="big" id="o_tax"></div><div class="bar"><i id="o_bar"></i></div><dl id="o_dl"></dl></div>
+<div class="card" id="c_new"><h3 style="margin:0">नई व्यवस्था (डिफ़ॉल्ट)</h3><div class="big" id="n_tax"></div><div class="bar"><i id="n_bar"></i></div><dl id="n_dl"></dl></div>
+</div>
+<p class="note">नई व्यवस्था अपने आप लागू होती है। पुरानी चुननी हो तो DDO को घोषणा दें और रिटर्न भरते समय विकल्प चुनें।</p>
+</div></section>
+
+<section id="patrak" class="band"><div class="wrap">
+<h2>आयकर गणना पत्रक (A4)</h2>
+<div class="grid">
+<label>पत्रक में कौन सी व्यवस्था<select id="reg"><option value="auto">जिसमें टैक्स कम हो</option><option value="new">नई व्यवस्था</option><option value="old">पुरानी व्यवस्था</option></select></label>
+</div>
+<div class="row"><button class="main" id="mk" type="button">पत्रक बनाएं और सेव करें</button><button id="pdf" type="button" hidden>PDF दोबारा सेव करें</button></div>
+<p class="note" id="msg">बटन दबाते ही A4 पत्रक नीचे बन जाएगा। पत्रक पर सिर्फ आपकी जानकारी होगी, इस पेज का नाम या फोटो नहीं। प्रिंट निकालकर हस्ताक्षर करें और जमा करें।</p>
+<div id="out"></div>
+<details><summary>नियम और स्रोत</summary>
+<ul class="src">
+<li>आयकर अधिनियम 2025, 1 अप्रैल 2026 से लागू; अब "कर वर्ष 2026-27" कहा जाता है।</li>
+<li>नई व्यवस्था (धारा 202): 4 लाख तक शून्य, 4-8 लाख 5%, 8-12 लाख 10%, 12-16 लाख 15%, 16-20 लाख 20%, 20-24 लाख 25%, 24 लाख से ऊपर 30%। मानक कटौती ₹75,000।</li>
+<li>पुरानी व्यवस्था: 2.5 लाख तक शून्य (60-79 वर्ष: 3 लाख, 80+: 5 लाख), 5 लाख तक 5%, 10 लाख तक 20%, उससे ऊपर 30%। मानक कटौती ₹50,000, व्यवसाय कर छूट।</li>
+<li>छूट (धारा 156): नई व्यवस्था में 12 लाख तक कुल आय पर ₹60,000 तक, उससे थोड़ा ऊपर पर सीमांत राहत; पुरानी में 5 लाख तक ₹12,500 तक।</li>
+<li>धारा 123 (पुराना 80C) कुल ₹1,50,000; धारा 124 NPS: शासन अंश मूल+DA का 14% तक (दोनों व्यवस्था), अतिरिक्त कर्मचारी अंश ₹50,000 तक (पुरानी); धारा 126 स्वास्थ्य बीमा ₹25,000/₹50,000; गृह ऋण ब्याज ₹2,00,000 तक (पुरानी)।</li>
+<li>HRA छूट: वास्तविक HRA, किराया घटा 10% वेतन, और 40% वेतन (8 बड़े शहरों में 50%) में से जो सबसे कम हो।</li>
+<li>सरचार्ज 50 लाख से ऊपर, स्वास्थ्य एवं शिक्षा उपकर 4%। आय और टैक्स 10 रुपये के निकटतम गुणक में (धारा 516)।</li>
+<li><a href="https://www.incometaxindia.gov.in/w/section-202-76">धारा 202</a> · <a href="https://www.incometaxindia.gov.in/w/section-156-84">धारा 156</a> · <a href="https://www.incometaxindia.gov.in/w/section-124-98">धारा 124</a> · <a href="https://www.incometaxindia.gov.in/w/section-126-96">धारा 126</a> · <a href="https://www.incometaxindia.gov.in/w/section-22-218">धारा 22</a> · <a href="https://www.incometaxindia.gov.in/w/rule-279-1">HRA नियम</a> · <a href="https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-computation-of-tax">कर गणना FAQ</a></li>
+</ul>
+<p class="note">यह अनुमानित गणना है। एरियर पर धारा 157 (पुरानी 89) की राहत इसमें नहीं जोड़ी गई। अंतिम गणना DDO या आयकर पोर्टल से मिलाएं।</p>
+</details>
+</div></section>
+
+<div class="dock" aria-live="polite"><span>पुरानी <b id="dk_o"></b></span><span>नई <b id="dk_n"></b></span><span class="w" id="dk_w"></span><button type="button" id="dk_pdf" class="main" style="padding:6px 12px;font-size:14px;line-height:1.2;min-height:36px;width:auto;flex:none;margin:0">PDF सेव</button></div>
+
+<div id="sheetHost" aria-hidden="true"><div id="sheet"></div></div>
+
+<script>
+{
+const MON=['मार्च 2026','अप्रैल 2026','मई 2026','जून 2026','जुलाई 2026','अगस्त 2026','सितंबर 2026','अक्टूबर 2026','नवंबर 2026','दिसंबर 2026','जनवरी 2027','फरवरी 2027'];
+const KEY='aaykar_saathi_2627_v3';
+const P=['p_name','p_post','p_uid','p_office','p_ddo','p_pan','p_age'];
+const Q=['q_b1','q_b2','q_bm','q_km','q_kb','q_d1','q_d2','q_dm','q_d3','q_dm2','q_hra','q_hraP','q_oth'];
+const D=['d_arr','d_arrEe','d_arrEr','d_oinc','d_eePct','d_erPct','d_gpf','d_gis','d_ptax','d_tds','d_rent','d_metro','d_lic','d_ppf','d_tui','d_hlp','d_o80c','d_vnps','d_m1','d_m1s','d_m2','d_m2s','d_hli','d_ovia','reg'];
+const DEF={p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'0',d_ptax:'0',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:'auto'};
+const SAMPLE={pen:'nps',f:Object.assign({},DEF,{p_name:'राम कुमार शर्मा (उदाहरण)',p_post:'प्राथमिक शिक्षक',p_office:'शासकीय प्राथमिक विद्यालय',q_b1:'36200',d_arr:'0'}),ov:{}};
+const $=i=>document.getElementById(i);
+const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
+const r10=x=>Math.round(x/10)*10;
+const fmt=x=>'₹'+Math.round(x).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={pen:'nps',f:{},ov:{}};
+
+// month selects
+for(const id of ['q_bm','q_dm','q_dm2','q_km']){$(id).innerHTML='<option value="">कोई नहीं</option>'+MON.map((m,i)=>`<option value="${i}">${m}</option>`).join('')}
+// table body
+$('mt').tBodies[0].innerHTML=MON.map((m,i)=>`<tr><td>${m}</td><td><input id="t_b_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} मूल वेतन"></td><td><input id="t_d_${i}" type="number" inputmode="decimal" step="any" min="0" style="width:64px" aria-label="${m} DA प्रतिशत"></td><td id="t_da_${i}"></td><td><input id="t_h_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} HRA"></td><td><input id="t_o_${i}" type="number" inputmode="numeric" min="0" aria-label="${m} अन्य भत्ते"></td><td id="t_g_${i}"></td></tr>`).join('')+'<tr><td><b>योग</b></td><td id="s_b"></td><td></td><td id="s_da"></td><td id="s_h"></td><td id="s_o"></td><td id="s_g"></td></tr>';
+
+const getF=id=>{const e=$(id);return e.type==='checkbox'?e.checked:e.value};
+const setF=(id,v)=>{const e=$(id);if(e.type==='checkbox')e.checked=!!v;else e.value=v??''};
+
+const autoB2=b1=>b1?Math.round(b1*1.03/100)*100:0;
+const ix=v=>v===''||v==null?99:+v;
+function basicAt(i){
+  const f=S.f,b1=num(f.q_b1),bm=ix(f.q_bm),km=ix(f.q_km),kb=num(f.q_kb);
+  const hasK=km<12&&kb>0;
+  let b=b1;
+  if(hasK&&km<=bm){ if(i>=km)b=kb; if(i>=bm)b=num(f.q_b2)||autoB2(kb); }
+  else { if(i>=bm)b=num(f.q_b2)||autoB2(b1); if(hasK&&i>=km)b=kb; }
+  return b;
+}
+function base(i){
+  const f=S.f;
+  const d1=num(f.q_d1),d2=f.q_d2===''?d1:num(f.q_d2),dm=ix(f.q_dm),d3=f.q_d3===''?d2:num(f.q_d3),dm2=ix(f.q_dm2);
+  const b=basicAt(i),hp=num(f.q_hraP);
+  return {b,d:i>=dm2?d3:i>=dm?d2:d1,h:hp?Math.round(b*hp/100):num(f.q_hra),o:num(f.q_oth)};
+}
+function rows(){
+  return MON.map((m,i)=>{const z=base(i),o=S.ov[i]||{};const b='b' in o?num(o.b):z.b,d='d' in o?num(o.d):z.d,h='h' in o?num(o.h):z.h,ot='o' in o?num(o.o):z.o;const da=Math.round(b*d/100);return {m,b,d,da,h,o:ot,g:b+da+h+ot}});
+}
+
+function slabTax(ti,slabs){let t=0,prev=0;for(const [lim,rate] of slabs){if(ti>prev){t+=(Math.min(ti,lim)-prev)*rate}prev=lim}return t}
+const NEW=[[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+const OLD=[[[250000,0],[500000,.05],[1000000,.20],[Infinity,.30]],[[300000,0],[500000,.05],[1000000,.20],[Infinity,.30]],[[500000,0],[1000000,.20],[Infinity,.30]]];
+function afterRebate(ti,isNew,age){
+  if(isNew){const t=slabTax(ti,NEW);if(ti<=1200000)return Math.max(0,t-Math.min(t,60000));return Math.min(t,ti-1200000)}
+  const t=slabTax(ti,OLD[age]);if(ti<=500000)return Math.max(0,t-Math.min(t,12500));return t;
+}
+function surRate(ti,isNew){if(ti>50000000)return isNew?.25:.37;if(ti>20000000)return .25;if(ti>10000000)return .15;if(ti>5000000)return .10;return 0}
+function taxSur(ti,isNew,age){
+  const t=afterRebate(ti,isNew,age),r=surRate(ti,isNew);if(!r)return {t,s:0};
+  const T=ti>50000000?50000000:ti>20000000?20000000:ti>10000000?10000000:5000000;
+  const at=taxSur(T,isNew,age),cap=at.t+at.s+(ti-T);
+  const s=Math.max(0,Math.min(t*r,cap-t));return {t,s};
+}
+function calc(){
+  const f=S.f,R=rows(),age=+f.p_age||0,nps=S.pen==='nps';
+  const B=R.reduce((a,x)=>a+x.b,0),DA=R.reduce((a,x)=>a+x.da,0),H=R.reduce((a,x)=>a+x.h,0),O=R.reduce((a,x)=>a+x.o,0);
+  const arr=num(f.d_arr);
+  const arrEe=nps?(f.d_arrEe===''||f.d_arrEe==null?Math.round(arr*num(f.d_eePct)/100):num(f.d_arrEe)):0;
+  const arrEr=nps?(f.d_arrEr===''||f.d_arrEr==null?Math.round(arr*num(f.d_erPct)/100):num(f.d_arrEr)):0;
+  const ee=nps?R.reduce((a,x)=>a+Math.round((x.b+x.da)*num(f.d_eePct)/100),0)+arrEe:0;
+  const er=nps?R.reduce((a,x)=>a+Math.round((x.b+x.da)*num(f.d_erPct)/100),0)+arrEr:0;
+  const gpf=nps?0:num(f.d_gpf)*12, gis=num(f.d_gis)*12, ptax=num(f.d_ptax), tds=num(f.d_tds), oinc=num(f.d_oinc);
+  const gross=B+DA+H+O+arr+er;
+  const sal=B+DA+arr;
+  const d124_1=Math.min(er,Math.round(sal*.14));
+  // new regime
+  const sdN=Math.min(75000,gross);
+  const tiN=r10(Math.max(0,gross-sdN+oinc-d124_1));
+  // old regime
+  const S0=B+DA, rent=num(f.d_rent);
+  const hraEx=(H>0&&rent>0)?Math.max(0,Math.min(H,rent-S0*.1,S0*(f.d_metro?.5:.4))):0;
+  const sdO=Math.min(50000,gross);
+  const salO=Math.max(0,gross-hraEx-sdO-ptax);
+  const hli=Math.min(num(f.d_hli),200000);
+  const gti=Math.max(0,salO-hli+oinc);
+  const npsAll=ee+num(f.d_vnps);
+  const n1b=Math.min(50000,npsAll);
+  const c80=gpf+(npsAll-n1b)+num(f.d_lic)+num(f.d_ppf)+num(f.d_tui)+num(f.d_hlp)+num(f.d_o80c);
+  const d123=Math.min(150000,c80);
+  const d126=Math.min(num(f.d_m1),f.d_m1s?50000:25000)+Math.min(num(f.d_m2),f.d_m2s?50000:25000);
+  const ovia=num(f.d_ovia);
+  const via=Math.min(gti,d123+d124_1+n1b+d126+ovia);
+  const tiO=r10(Math.max(0,gti-via));
+  const fin=(ti,isNew)=>{const {t,s}=taxSur(ti,isNew,age);const slab=slabTax(ti,isNew?NEW:OLD[age]);const c=(t+s)*.04;const tot=r10(t+s+c);return {slab,reb:slab-t,t,s,c,tot,bal:tot-tds}};
+  return {R,B,DA,H,O,arr,arrEe,arrEr,ee,er,gpf,gis,ptax,tds,oinc,gross,d124_1,sdN,tiN,hraEx,sdO,salO,hli,gti,n1b,c80,d123,d126,ovia,via,tiO,N:fin(tiN,true),Od:fin(tiO,false)};
+}
+
+function draw(){
+  const R=rows();
+  R.forEach((x,i)=>{
+    const o=S.ov[i]||{};
+    for(const [k,v] of [['b',x.b],['d',x.d],['h',x.h],['o',x.o]]){const e=$(`t_${k}_${i}`);if(document.activeElement!==e)e.value=v||'';e.classList.toggle('ov',k in o)}
+    $(`t_da_${i}`).textContent=x.da.toLocaleString('en-IN');$(`t_g_${i}`).textContent=x.g.toLocaleString('en-IN');
+  });
+  const C=calc();
+  $('s_b').textContent=C.B.toLocaleString('en-IN');$('s_da').textContent=C.DA.toLocaleString('en-IN');$('s_h').textContent=C.H.toLocaleString('en-IN');$('s_o').textContent=C.O.toLocaleString('en-IN');$('s_g').textContent=(C.B+C.DA+C.H+C.O).toLocaleString('en-IN');
+  const b1=num(S.f.q_b1),bmI=ix(S.f.q_bm),kmI=ix(S.f.q_km),b2=bmI<12?basicAt(bmI):0;
+  const kTxt=kmI<12&&num(S.f.q_kb)?`${MON[kmI]} से क्रमोन्नति ${num(S.f.q_kb).toLocaleString('en-IN')}, `:'';
+  $('q_b2').placeholder=bmI<12&&!num(S.f.q_b2)?String(b2):'';
+  $('autoLine').textContent=b1?`अपने आप लगा: ${kTxt}${bmI<12?MON[bmI]+' से मूल वेतन '+b2.toLocaleString('en-IN')+', ':''}DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}${S.pen==='nps'?', NPS '+(S.f.d_eePct||0)+'% व शासन अंश '+(S.f.d_erPct||0)+'%':''}।`:'';
+  const nps=S.pen==='nps';$('l_ee').hidden=!nps;$('l_er').hidden=!nps;$('l_gpf').hidden=nps;
+  const dl=(rows)=>rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+  $('o_tax').textContent=fmt(C.Od.tot);$('n_tax').textContent=fmt(C.N.tot);
+  $('o_dl').innerHTML=dl([['कुल वेतन',fmt(C.gross)],['HRA छूट + मानक + व्यवसाय कर',fmt(C.hraEx+C.sdO+C.ptax)],['गृह ऋण ब्याज',fmt(C.hli)],['कटौतियाँ (123, 124, 126 आदि)',fmt(C.via)],['कर योग्य आय',fmt(C.tiO)],['छूट (156)',fmt(C.Od.reb)],['उपकर 4%',fmt(C.Od.c)],[C.Od.bal>=0?'TDS के बाद देय':'वापसी (रिफंड)',fmt(Math.abs(C.Od.bal))]]);
+  $('n_dl').innerHTML=dl([['कुल वेतन',fmt(C.gross)],['मानक कटौती',fmt(C.sdN)],['NPS शासन अंश (124)',fmt(C.d124_1)],['कर योग्य आय',fmt(C.tiN)],['छूट (156)',fmt(C.N.reb)],['उपकर 4%',fmt(C.N.c)],[C.N.bal>=0?'TDS के बाद देय':'वापसी (रिफंड)',fmt(Math.abs(C.N.bal))]]);
+  const mx=Math.max(C.Od.tot,C.N.tot,1);$('o_bar').style.width=(C.Od.tot/mx*100)+'%';$('n_bar').style.width=(C.N.tot/mx*100)+'%';
+  const nw=C.N.tot<=C.Od.tot;$('c_new').classList.toggle('win',nw);$('c_old').classList.toggle('win',!nw);
+  const diff=Math.abs(C.Od.tot-C.N.tot);
+  const v=$('verdict');v.textContent='';
+  if(diff===0){v.textContent='दोनों व्यवस्था में टैक्स बराबर है।'}else{v.append(nw?'नई व्यवस्था में ':'पुरानी व्यवस्था में ');const b=document.createElement('b');b.textContent=fmt(diff);v.append(b,' कम टैक्स लगेगा।')}
+  $('dk_o').textContent=fmt(C.Od.tot);$('dk_n').textContent=fmt(C.N.tot);$('dk_w').textContent=diff?(nw?'नई सस्ती':'पुरानी सस्ती'):'बराबर';
+  save();
+}
+
+function readAll(){for(const id of [...P,...Q,...D])S.f[id]=getF(id);S.pen=$('pen_gpf').checked?'gpf':'nps'}
+function writeAll(){for(const id of [...P,...Q,...D])setF(id,S.f[id]);$('pen_gpf').checked=S.pen==='gpf';$('pen_nps').checked=S.pen!=='gpf'}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.claude?.hot?.snapshot?.(()=>S);
+
+document.addEventListener('input',e=>{
+  const id=e.target.id||'';const m=id.match(/^t_([bdho])_(\d+)$/);
+  if(m){const i=+m[2];(S.ov[i]=S.ov[i]||{})[m[1]]=e.target.value;if(e.target.value==='')delete S.ov[i][m[1]];}
+  else readAll();
+  draw();
+});
+document.addEventListener('change',e=>{if(e.target.name==='pen'||e.target.tagName==='SELECT'||e.target.type==='checkbox'){readAll();draw()}});
+$('resetOv').onclick=()=>{S.ov={};draw()};
+$('clearAll').onclick=()=>{S={pen:'nps',f:Object.assign({},DEF),ov:{}};writeAll();draw();$('out').innerHTML='';$('pdf').hidden=true};
+$('sample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));writeAll();draw()};
+
+function sheetHTML(){
+  const C=calc(),f=S.f,nps=S.pen==='nps';
+  let reg=f.reg||'auto';if(reg==='auto')reg=C.N.tot<=C.Od.tot?'new':'old';
+  const n=x=>Math.round(x).toLocaleString('en-IN');
+  const head=`<div class="hd"><b>आयकर गणना पत्रक</b>कर वर्ष 2026-27 (01.04.2026 से 31.03.2027) · आयकर अधिनियम 2025</div>
+  <table><tr><td>नाम: <b>${esc(f.p_name||'')}</b></td><td>पदनाम: ${esc(f.p_post||'')}</td></tr>
+  <tr><td>यूनिक आईडी: ${esc(f.p_uid||'')}</td><td>PAN: ${esc((f.p_pan||'').toUpperCase())}</td></tr>
+  <tr><td>कार्यालय: ${esc(f.p_office||'')}</td><td>DDO: ${esc(f.p_ddo||'')}</td></tr>
+  <tr><td>पेंशन योजना: ${nps?'NPS':'GPF'}</td><td>चुनी गई व्यवस्था: <b>${reg==='new'?'नई कर व्यवस्था (धारा 202)':'पुरानी कर व्यवस्था'}</b></td></tr></table>`;
+  const mrows=C.R.map(x=>{const ee=nps?Math.round((x.b+x.da)*num(f.d_eePct)/100):0,er=nps?Math.round((x.b+x.da)*num(f.d_erPct)/100):0;return `<tr><td>${x.m}</td><td class="n">${n(x.b)}</td><td class="n">${n(x.da)}</td><td class="n">${n(x.h)}</td><td class="n">${n(x.o)}</td><td class="n">${n(er)}</td><td class="n">${n(x.g+er)}</td><td class="n">${n(nps?ee:num(f.d_gpf))}</td><td class="n">${n(num(f.d_gis))}</td></tr>`}).join('');
+  const tot=`<tr class="t"><td>एरियर</td><td class="n" colspan="5"></td><td class="n">${n(C.arr+C.arrEr)}</td><td class="n">${n(C.arrEe)}</td><td></td></tr><tr class="t"><td>योग</td><td class="n">${n(C.B)}</td><td class="n">${n(C.DA)}</td><td class="n">${n(C.H)}</td><td class="n">${n(C.O)}</td><td class="n">${n(C.er)}</td><td class="n">${n(C.gross)}</td><td class="n">${n(nps?C.ee:C.gpf)}</td><td class="n">${n(C.gis)}</td></tr>`;
+  const mt=`<table><tr><th>माह</th><th>मूल वेतन</th><th>मंहगाई भत्ता</th><th>HRA</th><th>अन्य भत्ते</th><th>NPS शासन अंश</th><th>कुल वेतन</th><th>${nps?'NPS कर्मचारी':'GPF'}</th><th>GIS</th></tr>${mrows}${tot}</table>`;
+  const L=[
+    ['1','कुल वेतन (एरियर व NPS शासन अंश सहित)',C.gross,C.gross],
+    ['2','HRA छूट',C.hraEx,null],
+    ['3','मानक कटौती (धारा 19)',C.sdO,C.sdN],
+    ['4','व्यवसाय कर (धारा 19)',C.ptax,null],
+    ['5','वेतन से आय (1-2-3-4)',C.salO,C.gross-C.sdN],
+    ['6','गृह ऋण ब्याज, स्वयं निवास (धारा 22)',C.hli,null],
+    ['7','अन्य स्रोतों से आय',C.oinc,C.oinc],
+    ['8','सकल कुल आय',C.gti,C.gross-C.sdN+C.oinc],
+    ['9','धारा 123 (80C) बचत, सीमा 1,50,000',C.d123,null],
+    ['10','धारा 124(1) NPS शासन अंश',C.d124_1,C.d124_1],
+    ['11','धारा 124(3) अतिरिक्त NPS, सीमा 50,000',C.n1b,null],
+    ['12','धारा 126 स्वास्थ्य बीमा',C.d126,null],
+    ['13','अन्य कटौतियाँ',C.ovia,null],
+    ['14','कर योग्य आय (10 रु. में पूर्णांकित)',C.tiO,C.tiN],
+    ['15','स्लैब अनुसार आयकर',C.Od.slab,C.N.slab],
+    ['16','छूट धारा 156 / सीमांत राहत',C.Od.reb,C.N.reb],
+    ['17','सरचार्ज',C.Od.s,C.N.s],
+    ['18','स्वास्थ्य एवं शिक्षा उपकर 4%',C.Od.c,C.N.c],
+    ['19','कुल देय आयकर',C.Od.tot,C.N.tot],
+    ['20','अब तक कटा TDS',C.tds,C.tds],
+    ['21','शेष देय (+) / वापसी (−)',C.Od.bal,C.N.bal]];
+  const ct=`<table><tr><th style="width:32px">क्र.</th><th>विवरण</th><th style="width:118px">पुरानी व्यवस्था</th><th style="width:118px">नई व्यवस्था</th></tr>${L.map(([a,b,o,nn])=>`<tr class="${['14','19','21'].includes(a)?'t':''}"><td>${a}</td><td>${b}</td><td class="n">${o==null?'—':(o<0?'(−) '+n(-o):n(o))}</td><td class="n">${nn==null?'—':(nn<0?'(−) '+n(-nn):n(nn))}</td></tr>`).join('')}</table>`;
+  const sel=reg==='new'?C.N:C.Od;
+  const note=`<table><tr class="t"><td>चुनी गई व्यवस्था में कुल आयकर: ${n(sel.tot)} · शेष ${sel.bal>=0?'देय':'वापसी'}: ${n(Math.abs(sel.bal))}</td></tr></table>`;
+  return head+mt+ct+note+`<div class="grow"></div><div class="sign"><span>कर्मचारी के हस्ताक्षर</span><span>आहरण संवितरण अधिकारी के हस्ताक्षर व सील</span></div><div class="foot">यह गणना पत्रक आयकर अधिनियम 2025 और कर वर्ष 2026-27 की दरों के अनुसार अनुमानित है। एरियर पर धारा 157 की राहत शामिल नहीं। अंतिम मिलान DDO/आयकर पोर्टल से करें।</div>`;
+}
+
+const libs={};
+function load(src){return libs[src]||(libs[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete libs[src];no()};document.head.append(s)}))}
+let canvas=null,dl=null;
+async function savePdf(){
+  const msg=$('msg');if(!canvas||!dl)return false;
+  try{
+    await load('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+    const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});
+    const W=210,Hh=297,ratio=canvas.height/canvas.width;let w=W,h=W*ratio;if(h>Hh){h=Hh;w=Hh/ratio}
+    doc.addImage(canvas.toDataURL('image/jpeg',.92),'JPEG',(W-w)/2,0,w,h);
+    const nm=(S.f.p_name||'patrak').replace(/[^\p{L}\p{M}\p{N} _-]/gu,'').trim().replace(/\s+/g,'_')||'patrak';
+    await dl.save({filename:`Aaykar_Ganna_Patrak_2026-27_${nm}.pdf`,data:doc.output('blob')});
+    msg.textContent='PDF फोन में सेव हो गई। प्रिंट निकालकर हस्ताक्षर करें और जमा करें।';return true;
+  }catch(e){
+    msg.textContent=e&&e.code==='declined'?'PDF सेव नहीं की गई। "PDF दोबारा सेव करें" दबाएं, या नीचे की फोटो दबाकर रखें और सेव करें।':'PDF सेव नहीं हो सकी। नीचे की फोटो दबाकर रखें और "डाउनलोड" या "सेव" चुनें।';
+    if(e&&/unavailable|host_unavailable|not_granted/.test(e.code||'')){$('pdf').hidden=true;dl=null}
+    return false;
+  }
+}
+$('mk').onclick=async()=>{
+  const msg=$('msg');msg.textContent='पत्रक बन रहा है…';
+  $('sheet').innerHTML=sheetHTML();
+  try{
+    await load('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+    await document.fonts.ready;
+    canvas=await window.html2canvas($('sheet'),{scale:2,backgroundColor:'#ffffff',logging:false});
+    const img=new Image();img.alt='आयकर गणना पत्रक';img.src=canvas.toDataURL('image/png');
+    $('out').innerHTML='';$('out').append(img);
+  }catch(e){msg.textContent='पत्रक नहीं बन सका। इंटरनेट जांचकर दोबारा दबाएं।';return}
+  if(dl){$('pdf').hidden=false;msg.textContent='PDF सेव हो रही है…';await savePdf();}
+  else msg.textContent='पत्रक तैयार है। नीचे की फोटो पर उंगली दबाकर रखें और "इमेज डाउनलोड करें" या "सेव" चुनें। फोटो गैलरी में आ जाएगी; वहीं से प्रिंट करें। PDF चाहिए तो गैलरी में फोटो खोलें, प्रिंट चुनें और "PDF के रूप में सेव करें" चुनें।';
+  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+};
+$('pdf').onclick=()=>savePdf();
+dl={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;a.rel='noopener';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+$('dk_pdf').onclick=()=>$('mk').click();
+
+
+function start(data){
+  let st=data&&data.f?data:null;
+  if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
+  S=st&&st.f?st:JSON.parse(JSON.stringify(SAMPLE));
+  S.f=Object.assign({},DEF,S.f);S.ov=S.ov||{};
+  writeAll();draw();
+}
+const h=window.claude?.hot;
+if(h&&h.ready)h.ready(start);else start(h?.data??{});
+}
+</script>
+</body>
+</html>
