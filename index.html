@@ -221,13 +221,13 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 
 <section id="katauti" class="band"><div class="wrap">
 <h2>कटौतियाँ</h2>
-<p class="hint">NPS 10% और शासन अंश 14% अपने आप लगते हैं। LIC, ट्यूशन फीस जैसी बचत हो तो नीचे खोलकर भरें; ये सिर्फ पुरानी व्यवस्था में काम आती हैं।</p>
+<p class="hint">NPS 10% और शासन अंश 14% अपने आप लगते हैं; GIS 200 और व्यवसाय कर 2,500 पहले से भरे हैं, पर्ची से मिला लें। LIC, ट्यूशन फीस जैसी बचत हो तो नीचे खोलकर भरें; ये सिर्फ पुरानी व्यवस्था में काम आती हैं।</p>
 <details><summary>वेतन से कटौती: NPS/GPF, GIS, व्यवसाय कर</summary>
 <div class="grid">
 <label id="l_ee">NPS कर्मचारी अंश % <small>(मूल+DA का)</small><input id="d_eePct" type="number" inputmode="decimal" min="0" step="any"></label>
 <label id="l_er">NPS शासन अंश % <small>(मूल+DA का)</small><input id="d_erPct" type="number" inputmode="decimal" min="0" step="any"></label>
 <label id="l_gpf">GPF अंशदान (मासिक)<input id="d_gpf" type="number" inputmode="numeric" min="0"></label>
-<label>GIS / समूह बीमा (मासिक)<input id="d_gis" type="number" inputmode="numeric" min="0"></label>
+<label>GIS / समूह बीमा (मासिक)<small>पहले से 200 भरा है; अपनी पर्ची से मिलाएं (वर्ग 1 में 400 हो सकता है), न कटता हो तो 0</small><input id="d_gis" type="number" inputmode="numeric" min="0"></label>
 <label>व्यवसाय कर (वार्षिक)<small>पहले से 2,500 भरा है; अपनी पर्ची (Profess. Tax) से मिलाएं, न कटता हो तो 0</small><input id="d_ptax" type="number" inputmode="numeric" min="0"></label>
 <label>व्यवसाय कर किस महीने से कटा<small>उस महीने से फरवरी तक बराबर बंटेगा</small><select id="d_ptm"></select></label>
 </div>
@@ -301,7 +301,7 @@ const KEY='aaykar_saathi_2627_v3';
 const P=['p_name','p_post','p_uid','p_office','p_ddo','p_jsk','p_pan','p_pran','p_aad','p_age','p_code','p_mob','p_place','p_tan','p_bank','p_ifsc'];
 const Q=['q_ko','q_s1','q_v1','q_s2','q_v2','q_join','q_pda','q_b1','q_b2','q_bm','q_km','q_kb','q_d1','q_d2','q_dm','q_d3','q_dm2','q_hra','q_hraP','q_oth',...Array.from({length:12},(_,i)=>'q_h'+i)];
 const D=['d_arrK','d_rel','d_80e','d_80g','d_80tta','d_80u','d_arr','d_arrEe','d_arrEr','d_oinc','d_eePct','d_erPct','d_gpf','d_gis','d_gisc','d_ptax','d_ptm','d_tds','d_rent','d_metro','d_lic','d_ppf','d_tui','d_hlp','d_o80c','d_vnps','d_m1','d_m1s','d_m2','d_m2s','d_hli','d_ovia','reg'];
-const DEF={p_pran:'',p_aad:'',q_ko:'',q_s1:'',q_v1:'',q_s2:'none',q_v2:'',q_join:'',q_pda:true,p_jsk:'',p_code:'',p_mob:'',p_place:'',p_tan:'',p_bank:'',p_ifsc:'',d_arrK:'0',d_rel:'0',d_80e:'0',d_80g:'0',d_80tta:'0',d_80u:'0',p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'0',d_gisc:true,d_ptax:'2500',d_ptm:'2',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:''};
+const DEF={p_pran:'',p_aad:'',q_ko:'',q_s1:'',q_v1:'',q_s2:'none',q_v2:'',q_join:'',q_pda:true,p_jsk:'',p_code:'',p_mob:'',p_place:'',p_tan:'',p_bank:'',p_ifsc:'',d_arrK:'0',d_rel:'0',d_80e:'0',d_80g:'0',d_80tta:'0',d_80u:'0',p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'200',d_gisc:true,d_ptax:'2500',d_ptm:'2',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:''};
 for(let i=0;i<12;i++)DEF['q_h'+i]='';
 const SAMPLE={pen:'nps',f:Object.assign({},DEF,{p_name:'जयदीप रघुवंशी (उदाहरण)',p_post:'प्राथमिक शिक्षक',p_office:'शासकीय प्राथमिक विद्यालय',q_b1:'36200',d_arr:'0'}),ov:{}};
 const $=i=>document.getElementById(i);
@@ -425,7 +425,8 @@ function calc(){
   const arrEr=nps?(f.d_arrEr===''||f.d_arrEr==null?Math.round(arr*num(f.d_erPct)/100):num(f.d_arrEr)):0;
   const ee=nps?R.reduce((a,x)=>a+Math.round((x.b+x.da)*num(f.d_eePct)/100),0)+arrEe:0;
   const er=nps?R.reduce((a,x)=>a+Math.round((x.b+x.da)*num(f.d_erPct)/100),0)+arrEr:0;
-  const gpf=nps?0:num(f.d_gpf)*12, gis=num(f.d_gis)*12, ptax=num(f.d_ptax), tds=num(f.d_tds), oinc=num(f.d_oinc);
+  const paid=R.filter(x=>x.g>0).length; // no monthly cuts for months before joining
+  const gpf=nps?0:num(f.d_gpf)*paid, gis=num(f.d_gis)*paid, ptax=num(f.d_ptax), tds=num(f.d_tds), oinc=num(f.d_oinc);
   const gross=B+DA+H+O+arr+er;
   const sal=B+DA+arr;
   const cap14=Math.round(sal*.14),d124_1=er<=cap14+13?er:cap14;
@@ -523,8 +524,8 @@ document.addEventListener('focusin',e=>{if(e.target.matches('input:not([type=rad
 document.addEventListener('focusout',()=>{setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('input:not([type=radio]):not([type=checkbox]),textarea')){document.body.classList.remove('typing');flushDraw()}},120)});
 document.addEventListener('change',e=>{if(e.target.name==='pen'||e.target.tagName==='SELECT'||e.target.type==='checkbox'){readAll();draw()}});
 $('resetOv').onclick=()=>{S.ov={};draw()};
-$('clearAll').onclick=()=>{S={v4:1,v5:1,v6:1,v7:1,pen:'nps',f:Object.assign({},DEF),ov:{},pp:{}};writeAll();draw();$('out').innerHTML='';$('pdf').hidden=true};
-$('sample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));S.v4=S.v5=S.v6=S.v7=1;writeAll();draw()};
+$('clearAll').onclick=()=>{S={v4:1,v5:1,v6:1,v7:1,v8:1,pen:'nps',f:Object.assign({},DEF),ov:{},pp:{}};writeAll();draw();$('out').innerHTML='';$('pdf').hidden=true};
+$('sample').onclick=()=>{S=JSON.parse(JSON.stringify(SAMPLE));S.v4=S.v5=S.v6=S.v7=S.v8=1;writeAll();draw()};
 
 // Roman letters -> Devanagari, for names and office typed in English
 const HDICT={govt:'शासकीय',government:'शासकीय',shaskiya:'शासकीय',shaskeeya:'शासकीय',shasakiya:'शासकीय',sha:'शास.',prathmik:'प्राथमिक',prathamik:'प्राथमिक',primary:'प्राथमिक',madhyamik:'माध्यमिक',middle:'माध्यमिक',uchchatar:'उच्चतर',uchch:'उच्च',higher:'उच्चतर',high:'हाई',secondary:'माध्यमिक',vidyalaya:'विद्यालय',vidyalay:'विद्यालय',school:'विद्यालय',shala:'शाला',ekikrit:'एकीकृत',kanya:'कन्या',balak:'बालक',ps:'प्राथमिक शाला',ms:'माध्यमिक शाला',hs:'हाई स्कूल',hss:'उच्चतर माध्यमिक विद्यालय',eps:'एकीकृत प्राथमिक शाला',ems:'एकीकृत माध्यमिक शाला',teacher:'शिक्षक',shikshak:'शिक्षक',shikshika:'शिक्षिका',adhyapak:'अध्यापक',sahayak:'सहायक',assistant:'सहायक',prathmik_shikshak:'प्राथमिक शिक्षक',varg:'वर्ग',shreni:'श्रेणी',upper:'उच्च',lower:'निम्न',headmaster:'प्रधानाध्यापक',hm:'प्रधानाध्यापक',pradhanadhyapak:'प्रधानाध्यापक',principal:'प्राचार्य',pracharya:'प्राचार्य',lecturer:'व्याख्याता',vyakhyata:'व्याख्याता',atithi:'अतिथि',guest:'अतिथि',sanvida:'संविदा',beo:'विकासखंड शिक्षा अधिकारी',deo:'जिला शिक्षा अधिकारी',brc:'बीआरसी',jsk:'जनशिक्षा केंद्र',jan:'जन',kendra:'केंद्र',kendr:'केंद्र',center:'केंद्र',centre:'केंद्र',janshiksha:'जनशिक्षा',sankul:'संकुल',block:'विकासखंड',vikaskhand:'विकासखंड',vikas:'विकास',khand:'खंड',district:'जिला',jila:'जिला',zila:'जिला',shiksha:'शिक्षा',education:'शिक्षा',adhikari:'अधिकारी',officer:'अधिकारी',karyalay:'कार्यालय',karyalaya:'कार्यालय',office:'कार्यालय',gram:'ग्राम',village:'ग्राम',post:'पोस्ट',tehsil:'तहसील',mp:'म.प्र.',guna:'गुना',bhopal:'भोपाल',indore:'इंदौर',gwalior:'ग्वालियर',jabalpur:'जबलपुर',ujjain:'उज्जैन',sagar:'सागर',rewa:'रीवा',ashoknagar:'अशोकनगर',shivpuri:'शिवपुरी',raghogarh:'राघौगढ़',bamori:'बमोरी',chachoda:'चाचौड़ा',chachora:'चाचौड़ा',aron:'आरोन',kumbhraj:'कुंभराज',maksudangarh:'मकसूदनगढ़',singhpur:'सिंहपुर',rampur:'रामपुर',mayana:'मायना',kumar:'कुमार',kumari:'कुमारी',singh:'सिंह',ram:'राम',raj:'राज',lal:'लाल',prasad:'प्रसाद',chand:'चंद',nath:'नाथ',devi:'देवी',bai:'बाई',ji:'जी',jay:'जय',jai:'जय',jaydeep:'जयदीप',jaideep:'जयदीप',sharma:'शर्मा',verma:'वर्मा',varma:'वर्मा',yadav:'यादव',kushwah:'कुशवाह',kushwaha:'कुशवाहा',raghuwanshi:'रघुवंशी',raghuvanshi:'रघुवंशी',jain:'जैन',gupta:'गुप्ता',tiwari:'तिवारी',tiwary:'तिवारी',mishra:'मिश्रा',dubey:'दुबे',dube:'दुबे',pandey:'पांडे',pande:'पांडे',shrivastava:'श्रीवास्तव',srivastava:'श्रीवास्तव',rajput:'राजपूत',meena:'मीणा',ahirwar:'अहिरवार',dhakad:'धाकड़',dhakar:'धाकड़',lodhi:'लोधी',kirar:'किरार',rathore:'राठौर',rathour:'राठौर',chouhan:'चौहान',chauhan:'चौहान',tomar:'तोमर',bhadoriya:'भदौरिया',bhadauria:'भदौरिया',sahu:'साहू',soni:'सोनी',khan:'खान',ojha:'ओझा',sen:'सेन',dhanuk:'धानुक',jatav:'जाटव',mahor:'माहौर',bairagi:'बैरागी',sikarwar:'सिकरवार',parihar:'परिहार',shri:'श्री',shree:'श्री',sri:'श्री',mr:'श्री',smt:'श्रीमती',mrs:'श्रीमती',ms_:'सुश्री',km:'कु.',dr:'डॉ.',and:'एवं',of:'',the:'',patel:'पटेल',prajapati:'प्रजापति',chandra:'चंद्र',krishna:'कृष्ण',krishn:'कृष्ण',pal:'पाल',narayan:'नारायण',narayana:'नारायण',laxmi:'लक्ष्मी',lakshmi:'लक्ष्मी',sunita:'सुनीता',anita:'अनीता',vinita:'विनीता',kajal:'काजल',shivani:'शिवानी',rani:'रानी',division:'श्रेणी',udt:'उच्च श्रेणी शिक्षक',ldt:'निम्न श्रेणी शिक्षक',mohan:'मोहन',prakash:'प्रकाश',narendra:'नरेंद्र',rajendra:'राजेंद्र',mahendra:'महेंद्र',surendra:'सुरेंद्र',devendra:'देवेंद्र',jitendra:'जितेंद्र',dharmendra:'धर्मेंद्र',pushpendra:'पुष्पेंद्र',shailendra:'शैलेंद्र',virendra:'वीरेंद्र',gyan:'ज्ञान',gyanendra:'ज्ञानेंद्र',bharat:'भारत',kamal:'कमल',ramesh:'रमेश',suresh:'सुरेश',rajesh:'राजेश',dinesh:'दिनेश',mukesh:'मुकेश',santosh:'संतोष',ashok:'अशोक',vijay:'विजय',ajay:'अजय',sanjay:'संजय',manish:'मनीष',rakesh:'राकेश',raghuveer:'रघुवीर',raghuvir:'रघुवीर',arvind:'अरविंद',govind:'गोविंद',hari:'हरि',shiv:'शिव',shyam:'श्याम',radha:'राधा',sita:'सीता',geeta:'गीता',gita:'गीता',meera:'मीरा',pinki:'पिंकी',sapna:'सपना',priya:'प्रिया',neha:'नेहा',pooja:'पूजा',puja:'पूजा',anjali:'अंजलि',kiran:'किरण',ravi:'रवि',amit:'अमित',sumit:'सुमित',rahul:'राहुल',vikas:'विकास',ashish:'आशीष',nitin:'नितिन',pradeep:'प्रदीप',sandeep:'संदीप',kuldeep:'कुलदीप',dilip:'दिलीप',dileep:'दिलीप',bhagwan:'भगवान',das:'दास',kishor:'किशोर',kishore:'किशोर',kailash:'कैलाश',mangal:'मंगल',shrimati:'श्रीमती',kamla:'कमला',kamala:'कमला',anand:'आनंद',dinanath:'दीनानाथ',vimla:'विमला',nirmala:'निर्मला',urmila:'उर्मिला',sharda:'शारदा',saroj:'सरोज',manju:'मंजू',kalpana:'कल्पना',rajni:'रजनी',sushila:'सुशीला',premlata:'प्रेमलता',madhu:'मधु',suman:'सुमन',ramkumar:'रामकुमार',ramnaresh:'रामनरेश',ramsingh:'रामसिंह',shreemati:'श्रीमती',kalan:'कलां',khurd:'खुर्द',nagar:'नगर',pur:'पुर',colony:'कॉलोनी',ward:'वार्ड',chaturvedi:'चतुर्वेदी',dwivedi:'द्विवेदी',trivedi:'त्रिवेदी',saxena:'सक्सेना',agrawal:'अग्रवाल',agarwal:'अग्रवाल',bansal:'बंसल',goyal:'गोयल',khatik:'खटीक',kori:'कोरी',bhil:'भील',sahariya:'सहरिया',lodha:'लोधा',baghel:'बघेल',jatav_:'जाटव'};
@@ -600,10 +601,10 @@ const SIGN=()=>`<div class="sign"><span>कर्मचारी के हस�
 function salaryPage(C){
   const f=S.f,nps=S.pen==='nps',n=x=>Math.round(x).toLocaleString('en-IN');
   // professional tax: yearly amount spread evenly from the chosen month to February
-  const ps=Math.min(11,num(f.d_ptm)),pm=12-ps,pe=Math.floor(C.ptax/pm);
-  const ptx=C.R.map((x,i)=>i<ps?0:i===11?C.ptax-pe*(pm-1):pe),gm=num(f.d_gis);
-  const eeA=C.R.map(x=>nps?Math.round((x.b+x.da)*num(f.d_eePct)/100):num(f.d_gpf));
-  const rows=C.R.map((x,i)=>{const er=nps?Math.round((x.b+x.da)*num(f.d_erPct)/100):0,dd=eeA[i]+gm+ptx[i];return `<tr><td>${x.m}</td>${[x.b,x.d+'%',x.da,x.h,x.o,x.g,eeA[i],gm,ptx[i],dd,x.g-dd,er].map(v=>`<td class="n">${typeof v==='string'?v:n(v)}</td>`).join('')}</tr>`}).join('');
+  const ps=Math.min(11,Math.max(num(f.d_ptm),C.R.findIndex(x=>x.g>0))),pm=12-ps,pe=Math.floor(C.ptax/pm);
+  const ptx=C.R.map((x,i)=>i<ps?0:i===11?C.ptax-pe*(pm-1):pe),gis1=num(f.d_gis);
+  const eeA=C.R.map(x=>nps?Math.round((x.b+x.da)*num(f.d_eePct)/100):x.g>0?num(f.d_gpf):0);
+  const rows=C.R.map((x,i)=>{const er=nps?Math.round((x.b+x.da)*num(f.d_erPct)/100):0,gm=x.g>0?gis1:0,dd=eeA[i]+gm+ptx[i];return `<tr><td>${x.m}</td>${[x.b,x.d+'%',x.da,x.h,x.o,x.g,eeA[i],gm,ptx[i],dd,x.g-dd,er].map(v=>`<td class="n">${typeof v==='string'?v:n(v)}</td>`).join('')}</tr>`}).join('');
   const sumG=C.B+C.DA+C.H+C.O,eeM=(nps?C.ee:C.gpf)-C.arrEe,ddM=eeM+C.gis+C.ptax;
   const cells=a=>a.map(v=>`<td class="n">${v===''?'':n(v)}</td>`).join('');
   const tot=`<tr class="t"><td>योग</td>${cells([C.B,'',C.DA,C.H,C.O,sumG,eeM,C.gis,C.ptax,ddM,sumG-ddM,C.er-C.arrEr])}</tr>
@@ -720,9 +721,10 @@ function start(data){
   if(!st){try{st=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}}
   if(st&&st.f&&st.f.p_name==='राम कुमार शर्मा (उदाहरण)')st=null; // untouched old sample
   if(st&&st.f&&!st.v4&&!num(st.f.d_ptax))st.f.d_ptax='2500'; // data saved before the tax was pre-filled, once only
+  if(st&&st.f&&!st.v8&&!num(st.f.d_gis))st.f.d_gis='200'; // same for data saved before GIS was pre-filled, once only
   if(st&&st.f&&!st.v7){const f=st.f;if(num(f.q_pmin))f.q_b1='';f.q_s1='';f.q_s2='none'} // new-teacher pay is now read from the payslip: ask again once
   S=st&&st.f?st:JSON.parse(JSON.stringify(SAMPLE));
-  S.v4=S.v5=S.v6=S.v7=1;S.f=Object.assign({},DEF,S.f);S.ov=S.ov||{};S.pp=S.pp||{};
+  S.v4=S.v5=S.v6=S.v7=S.v8=1;S.f=Object.assign({},DEF,S.f);S.ov=S.ov||{};S.pp=S.pp||{};
   writeAll();draw();
 }
 const h=window.claude?.hot;
