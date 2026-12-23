@@ -94,6 +94,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 #sheet .sign small{display:block;font-weight:400;font-size:10.5px;margin-top:2px}
 #sheet .foot{font:italic 9px/1.2 Arial,sans-serif;margin-top:8px;color:#555;text-align:center}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hg input{width:100%;box-sizing:border-box}
 </style>
 </head>
 <body>
@@ -179,6 +180,14 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 <p class="note" id="kr_a"></p>
 </div>
 <p class="note" id="autoLine"></p>
+<div class="card" style="margin-top:14px">
+<b>मकान किराया भत्ता (HRA): पर्ची से मिलाएं</b>
+<p class="note" id="hraNow" style="color:var(--ink);margin:8px 0 0"></p>
+<details id="hraBox" style="margin-top:4px"><summary>पर्ची में HRA अलग है? यहां भरें</summary>
+<p class="note">जिस महीने की पर्ची में राशि बदली, सिर्फ उसी महीने में नई राशि भरें; आगे के महीनों में वही चलती रहेगी। वेतन बढ़ने पर HRA कभी-कभी एक-दो महीने बाद बढ़ता है।</p>
+<div class="hg"><label>मार्च<input id="q_h0" type="number" inputmode="numeric" min="0"></label><label>अप्रैल<input id="q_h1" type="number" inputmode="numeric" min="0"></label><label>मई<input id="q_h2" type="number" inputmode="numeric" min="0"></label><label>जून<input id="q_h3" type="number" inputmode="numeric" min="0"></label><label>जुलाई<input id="q_h4" type="number" inputmode="numeric" min="0"></label><label>अगस्त<input id="q_h5" type="number" inputmode="numeric" min="0"></label><label>सितंबर<input id="q_h6" type="number" inputmode="numeric" min="0"></label><label>अक्टूबर<input id="q_h7" type="number" inputmode="numeric" min="0"></label><label>नवंबर<input id="q_h8" type="number" inputmode="numeric" min="0"></label><label>दिसंबर<input id="q_h9" type="number" inputmode="numeric" min="0"></label><label>जनवरी<input id="q_h10" type="number" inputmode="numeric" min="0"></label><label>फरवरी<input id="q_h11" type="number" inputmode="numeric" min="0"></label></div>
+</details>
+</div>
 <details id="adv"><summary>और जानकारी: वेतन वृद्धि, DA, HRA, महीनेवार तालिका</summary>
 <div class="grid">
 <label id="l_b2">वेतन वृद्धि के बाद मूल वेतन<small>खाली छोड़ें तो 3% जोड़कर निकटतम 100 तक</small><input id="q_b2" type="number" inputmode="numeric" min="0"></label>
@@ -283,9 +292,10 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 const MON=['मार्च 2026','अप्रैल 2026','मई 2026','जून 2026','जुलाई 2026','अगस्त 2026','सितंबर 2026','अक्टूबर 2026','नवंबर 2026','दिसंबर 2026','जनवरी 2027','फरवरी 2027'];
 const KEY='aaykar_saathi_2627_v3';
 const P=['p_name','p_post','p_uid','p_office','p_ddo','p_jsk','p_pan','p_pran','p_aad','p_age','p_code','p_mob','p_place','p_tan','p_bank','p_ifsc'];
-const Q=['q_ko','q_s1','q_v1','q_s2','q_v2','q_join','q_pda','q_b1','q_b2','q_bm','q_km','q_kb','q_d1','q_d2','q_dm','q_d3','q_dm2','q_hra','q_hraP','q_oth'];
+const Q=['q_ko','q_s1','q_v1','q_s2','q_v2','q_join','q_pda','q_b1','q_b2','q_bm','q_km','q_kb','q_d1','q_d2','q_dm','q_d3','q_dm2','q_hra','q_hraP','q_oth',...Array.from({length:12},(_,i)=>'q_h'+i)];
 const D=['d_arrK','d_rel','d_80e','d_80g','d_80tta','d_80u','d_arr','d_arrEe','d_arrEr','d_oinc','d_eePct','d_erPct','d_gpf','d_gis','d_ptax','d_ptm','d_tds','d_rent','d_metro','d_lic','d_ppf','d_tui','d_hlp','d_o80c','d_vnps','d_m1','d_m1s','d_m2','d_m2s','d_hli','d_ovia','reg'];
 const DEF={p_pran:'',p_aad:'',q_ko:'',q_s1:'',q_v1:'',q_s2:'none',q_v2:'',q_join:'',q_pda:true,p_jsk:'',p_code:'',p_mob:'',p_place:'',p_tan:'',p_bank:'',p_ifsc:'',d_arrK:'0',d_rel:'0',d_80e:'0',d_80g:'0',d_80tta:'0',d_80u:'0',p_name:'',p_post:'',p_uid:'',p_office:'',p_ddo:'',p_pan:'',p_age:'0',q_b1:'',q_b2:'',q_bm:'4',q_km:'',q_kb:'',q_d1:'55',q_d2:'58',q_dm:'1',q_d3:'60',q_dm2:'8',q_hra:'',q_hraP:'5',q_oth:'0',d_arr:'0',d_arrEe:'',d_arrEr:'',d_oinc:'0',d_eePct:'10',d_erPct:'14',d_gpf:'0',d_gis:'0',d_ptax:'2500',d_ptm:'2',d_tds:'0',d_rent:'0',d_metro:false,d_lic:'0',d_ppf:'0',d_tui:'0',d_hlp:'0',d_o80c:'0',d_vnps:'0',d_m1:'0',d_m1s:false,d_m2:'0',d_m2s:false,d_hli:'0',d_ovia:'0',reg:''};
+for(let i=0;i<12;i++)DEF['q_h'+i]='';
 const SAMPLE={pen:'nps',f:Object.assign({},DEF,{p_name:'जयदीप रघुवंशी (उदाहरण)',p_post:'प्राथमिक शिक्षक',p_office:'शासकीय प्राथमिक विद्यालय',q_b1:'36200',d_arr:'0'}),ov:{}};
 const $=i=>document.getElementById(i);
 const num=v=>{const n=parseFloat(v);return isFinite(n)&&n>0?n:0};
@@ -371,12 +381,15 @@ function regBasic(i){
   else { if(i>=bm)b=num(f.q_b2)||autoB2(b1); if(hasK&&i>=km)b=kb; }
   return b;
 }
+// HRA typed from the payslip holds until the next month that has its own figure; null = work it out from the %
+function hraSlip(i){for(let k=i;k>=0;k--){const v=S.f['q_h'+k];if(v!==''&&v!=null)return num(v)}return null}
 function base(i){
   const f=S.f;
   const d1=num(f.q_d1),d2=f.q_d2===''?d1:num(f.q_d2),dm=ix(f.q_dm),d3=f.q_d3===''?d2:num(f.q_d3),dm2=ix(f.q_dm2);
   const b=basicAt(i),hp=num(f.q_hraP);
   let d=i>=dm2?d3:i>=dm?d2:d1,h=hp?Math.round(b*hp/100):num(f.q_hra),o=num(f.q_oth);
   if(PROB()){const r=probInfo(i);if(r){if(!b){d=0;h=0;o=0}else if(!f.q_pda){d=0;h=0}}}
+  const hs=hraSlip(i);if(hs!==null&&b)h=hs;
   return {b,d,h,o};
 }
 function rows(){
@@ -445,7 +458,7 @@ function draw(){
   const b1=num(S.f.q_b1),bmI=ix(S.f.q_bm),kmI=ix(S.f.q_km),b2=bmI<12?basicAt(bmI):0;
   const kTxt=kmI<12&&num(S.f.q_kb)?`${MON[kmI]} से क्रमोन्नति ${num(S.f.q_kb).toLocaleString('en-IN')}, `:'';
   $('q_b2').placeholder=bmI<12&&!num(S.f.q_b2)?String(b2):'';
-  $('autoLine').textContent=b1?`अपने आप लगा: ${kTxt}${bmI<12?MON[bmI]+' से मूल वेतन '+b2.toLocaleString('en-IN')+', ':''}DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}${S.pen==='nps'?', NPS '+(S.f.d_eePct||0)+'% व शासन अंश '+(S.f.d_erPct||0)+'%':''}।`:'';
+  $('autoLine').textContent=b1?`अपने आप लगा: ${kTxt}${bmI<12?MON[bmI]+' से मूल वेतन '+b2.toLocaleString('en-IN')+', ':''}DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${hraSlip(11)!==null?'पर्ची से':S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}${S.pen==='nps'?', NPS '+(S.f.d_eePct||0)+'% व शासन अंश '+(S.f.d_erPct||0)+'%':''}।`:'';
   {const nw=isNewT(),j=joinD();$('probBox').hidden=!nw;
    kramDraw(nw,j);idCheck();
    $('joinNote').textContent=!j?'जॉइनिंग दिनांक भरने पर फॉर्म अपने आप आपके हिसाब से बन जाएगा।':nw?'आप नई नियुक्ति (परिवीक्षा) वाले शिक्षक हैं। "वेतन" हिस्से में नई नियुक्ति वाले खाने अपने आप खुल गए हैं।':'आपकी नियुक्ति 2023 से पहले की है, इसलिए नई नियुक्ति वाले खाने नहीं दिखेंगे। "वेतन" हिस्से में क्रमोन्नति वाले खाने देखें।';
@@ -462,8 +475,12 @@ function draw(){
    }}
   if(PROB()){
     const g=[];C.R.forEach((x,i)=>{const l=g[g.length-1];if(l&&l.b===x.b)l.e=i;else g.push({b:x.b,s:i,e:i})});
-    $('autoLine').textContent='इस वर्ष का मूल वेतन: '+g.map(x=>`${MON[x.s]}${x.e>x.s?' से '+MON[x.e]:''}: ${x.b.toLocaleString('en-IN')}`).join('; ')+`। DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}।`;
+    $('autoLine').textContent='इस वर्ष का मूल वेतन: '+g.map(x=>`${MON[x.s]}${x.e>x.s?' से '+MON[x.e]:''}: ${x.b.toLocaleString('en-IN')}`).join('; ')+`। DA ${S.f.q_d1||0}%${S.f.q_d2?' → '+S.f.q_d2+'%':''}${S.f.q_d3?' → '+S.f.q_d3+'%':''}, HRA ${hraSlip(11)!==null?'पर्ची से':S.f.q_hraP?S.f.q_hraP+'%':'राशि अनुसार'}।`;
   }
+  {const g=[];C.R.forEach((x,i)=>{if(!x.b)return;const l=g[g.length-1];if(l&&l.h===x.h)l.e=i;else g.push({h:x.h,s:i,e:i})});
+   const typed=hraSlip(11)!==null;
+   $('hraNow').textContent=g.length?(typed?'पर्ची से: ':S.f.q_hraP?`मूल वेतन के ${S.f.q_hraP}% से: `:'')+g.map(x=>`${MON[x.s]}${x.e>x.s?' से '+MON[x.e]:''} ${x.h.toLocaleString('en-IN')}`).join('; '):'मूल वेतन भरते ही यहां दिखेगा।';
+   for(let i=0;i<12;i++)$('q_h'+i).placeholder=C.R[i].b?String(C.R[i].h):''}
   const nps=S.pen==='nps';$('l_ee').hidden=!nps;$('l_er').hidden=!nps;$('l_gpf').hidden=nps;
   const dl=(rows)=>rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
   $('o_tax').textContent=fmt(C.Od.tot);$('n_tax').textContent=fmt(C.N.tot);
