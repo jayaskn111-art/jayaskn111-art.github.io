@@ -74,25 +74,26 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 /* A4 sheet, kept off screen and rendered to an image */
 #sheetHost{position:absolute;left:-12000px;top:0}
 #sheet{width:794px}
-#sheet .pg{width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:#fff;color:#000;padding:26px 32px 22px;font:11.5px/1.28 "Noto Sans Devanagari",Arial,sans-serif;display:flex;flex-direction:column;letter-spacing:0;margin-bottom:24px}
+#sheet .pg{width:794px;height:1123px;box-sizing:border-box;overflow:hidden;background:#fff;color:#000;padding:22px 24px 18px;font:600 12.5px/1.28 "Noto Sans Devanagari",Arial,sans-serif;display:flex;flex-direction:column;letter-spacing:0;margin-bottom:24px}
 #sheet .hd{text-align:center;border:2px solid #000;padding:6px}
-#sheet .hd b{font-size:18px;display:block}
-#sheet .hd i{font-style:normal;font-weight:700;font-size:14px;display:block;margin-top:2px}
+#sheet .hd b{font-size:21px;font-weight:700;display:block}
+#sheet .hd i{font-style:normal;font-weight:700;font-size:16px;display:block;margin-top:2px}
 #sheet table{border-collapse:collapse;width:100%;margin-top:7px}
 #sheet td,#sheet th{border:1px solid #000;padding:1.5px 4px}
-#sheet th{background:#eee;font-weight:700}
+#sheet th{background:#e4e4e4;font-weight:700}
 #sheet .n{text-align:right;white-space:nowrap}
-#sheet .t{font-weight:700;background:#f4f4f4}
+#sheet .t{font-weight:700;background:#e9e9e9}
 #sheet table.big td,#sheet table.big th{padding:var(--p,3px) 5px;font-size:var(--fs,11.5px)}
-#sheet .s td{font-size:calc(var(--fs,11.5px) - 1px);color:#222}
+#sheet .s td{font-size:calc(var(--fs,11.5px) - .5px);color:#000}
 #sheet .s td:nth-child(2){padding-left:18px}
 #sheet table.sal td:first-child{white-space:nowrap}
+#sheet table.sal td,#sheet table.sal th{padding-left:3px;padding-right:3px}
 #sheet .grow{flex:1}
 #sheet .dec{margin-top:8px;border:1px solid #000;padding:5px 7px}
 #sheet .pl{display:flex;justify-content:space-between;margin-top:10px}
-#sheet .sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:600}
-#sheet .sign small{display:block;font-weight:400;font-size:10.5px;margin-top:2px}
-#sheet .foot{font:italic 9px/1.2 Arial,sans-serif;margin-top:8px;color:#555;text-align:center}
+#sheet .sign{display:flex;justify-content:space-between;margin-top:34px;font-weight:700}
+#sheet .sign small{display:block;font-weight:600;font-size:12px;margin-top:2px}
+#sheet .foot{font:italic 600 10px/1.2 Arial,sans-serif;margin-top:8px;color:#000;text-align:center}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 .hg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hg input{width:100%;box-sizing:border-box}
 </style>
@@ -609,10 +610,13 @@ function empTable(f,nps){
 function fitRows(avail,rows){const h=avail/rows;const fs=Math.max(9.5,Math.min(11.5,(h-3)/1.3));const p=Math.max(.5,Math.min(8,(h-fs*1.3-1)/2));return `style="--p:${p.toFixed(1)}px;--fs:${fs.toFixed(1)}px"`}
 function empRows(){const f=S.f;return 5+Math.ceil([f.p_pran,aadD(),f.q_join,f.p_code,f.p_mob,f.p_tan,f.p_bank,f.p_ifsc].filter(Boolean).length/2)}
 function fitPage(pg){
+  // largest letters that still fit the A4 page, both across (the 13-column table) and down
   const T=[...pg.querySelectorAll('table.big')],g=pg.querySelector('.grow');if(!T.length||!g)return;
-  const set=(p,fs)=>T.forEach(t=>{t.style.setProperty('--p',p+'px');t.style.setProperty('--fs',fs+'px')});
+  const cs=getComputedStyle(pg),W=pg.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const one=(t,p,fs)=>{t.style.setProperty('--p',p+'px');t.style.setProperty('--fs',fs+'px')};
+  const cap=T.map(t=>{for(let fs=14.5;fs>9;fs-=.5){one(t,1,fs);if(t.offsetWidth<=W+1)return fs}return 9});
   const ok=()=>pg.scrollHeight<=pg.clientHeight+1&&g.offsetHeight>=10;
-  for(let fs=11.5;fs>=9;fs-=.5)for(let p=8;p>=.5;p-=.5){set(p,fs);if(ok())return}
+  for(let fs=14.5;fs>=9;fs-=.5)for(let p=8;p>=.5;p-=.5){T.forEach((t,i)=>one(t,p,Math.min(fs,cap[i])));if(ok())return}
 }
 const FOOT='<div class="foot">Computer-generated for assistance only. Please verify all figures with your DDO before submission.</div>';
 const SIGN=()=>`<div class="sign"><span>कर्मचारी के हस्ताक्षर<small>${esc(toHindi(S.f.p_name))}${S.f.p_post?', '+esc(toHindi(S.f.p_post)):''}</small></span><span>आहरण संवितरण अधिकारी के हस्ताक्षर व सील</span></div>`;
@@ -723,7 +727,7 @@ $('mk').onclick=async()=>{
     try{if(document.fonts&&document.fonts.load)await Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 12px "Noto Sans Devanagari"','आयकर').catch(()=>{})));if(document.fonts)await document.fonts.ready}catch(e){}
     canvases=[];$('out').innerHTML='';
     $('sheet').querySelectorAll('.pg').forEach(fitPage);
-    for(const pg of $('sheet').querySelectorAll('.pg')){const cv=await window.html2canvas(pg,{scale:2.5,backgroundColor:'#ffffff',logging:false,width:794,height:1123});canvases.push(cv);const img=new Image();img.alt='आयकर गणना पत्रक पेज '+canvases.length;img.src=cv.toDataURL('image/png');$('out').append(img)}
+    for(const pg of $('sheet').querySelectorAll('.pg')){const cv=await window.html2canvas(pg,{scale:3,backgroundColor:'#ffffff',logging:false,width:794,height:1123});canvases.push(cv);const img=new Image();img.alt='आयकर गणना पत्रक पेज '+canvases.length;img.src=cv.toDataURL('image/png');$('out').append(img)}
   }catch(e){msg.textContent='पत्रक नहीं बन सका। इंटरनेट जांचकर दोबारा दबाएं।';return}
   if(dl){$('pdf').hidden=false;msg.textContent='PDF सेव हो रही है…';await savePdf();}
   else msg.textContent=(canvases.length>1?'दोनों पेज तैयार हैं। ':'पत्रक तैयार है। ')+'नीचे हर फोटो पर उंगली दबाकर रखें और "इमेज डाउनलोड करें" या "सेव" चुनें। फोटो गैलरी में आ जाएगी; वहीं से प्रिंट करें। PDF चाहिए तो गैलरी में फोटो खोलें, प्रिंट चुनें और "PDF के रूप में सेव करें" चुनें।';
