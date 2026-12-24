@@ -35,6 +35,9 @@ label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--soft
 label small{color:var(--dusk);font-size:13px}
 input,select{font:16px Inter,"Noto Sans Devanagari",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
 input[type=file]{padding:8px;flex:1 1 220px}
+/* the date is written by the page as day/month/year, whatever language the phone uses */
+.dt{position:relative;display:block}.dt input{color:transparent}.dt input::-webkit-datetime-edit{opacity:0}.dt b{position:absolute;left:13px;top:0;bottom:0;display:flex;align-items:center;font:16px Inter,"Noto Sans Devanagari",sans-serif;color:var(--ink);pointer-events:none}
+@media (hover:hover) and (pointer:fine){.dt input:focus{color:var(--ink)}.dt input:focus::-webkit-datetime-edit{opacity:1}.dt input:focus+b{visibility:hidden}}
 input[type=checkbox],input[type=radio]{width:22px;height:22px;min-height:0;accent-color:var(--rose)}
 .chk{flex-direction:row;align-items:center;gap:10px;color:var(--ink);min-height:44px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
@@ -124,7 +127,7 @@ details{margin-top:12px}summary{cursor:pointer;color:var(--rose);min-height:44px
 <label>PAN <small>(वैकल्पिक)</small><input id="p_pan" autocomplete="off" maxlength="10" style="text-transform:uppercase"></label>
 <label>PRAN नंबर <small>(वैकल्पिक; GPF वाले GPF नंबर भरें)</small><input id="p_pran" autocomplete="off" maxlength="20"></label>
 <label>आधार नंबर <small>(वैकल्पिक; चाहें तो सिर्फ आखिरी 4 अंक भरें। यह फोन में सेव नहीं रहता)</small><input id="p_aad" inputmode="numeric" autocomplete="off" maxlength="14"></label>
-<label>नियुक्ति (जॉइनिंग) दिनांक<small>इसी से तय होगा कि आपका फॉर्म सामान्य है या नई नियुक्ति वाला</small><input id="q_join" type="date"></label>
+<label>नियुक्ति (जॉइनिंग) दिनांक<small>इसी से तय होगा कि आपका फॉर्म सामान्य है या नई नियुक्ति वाला</small><span class="dt"><input id="q_join" type="date"><b id="joinT" aria-hidden="true">dd/mm/yyyy</b></span></label>
 <label>आयु<select id="p_age"><option value="0">60 वर्ष से कम</option><option value="1">60 से 79 वर्ष</option><option value="2">80 वर्ष या अधिक</option></select></label>
 <label>कर वर्ष<input value="2026-27 (1 अप्रैल 2026 से 31 मार्च 2027)" disabled></label>
 </div>
@@ -473,7 +476,10 @@ function calc(){
   return {disEx,arrDA,arrK,tta,rel,R,B,DA,H,O,arr,arrEe,arrEr,ee,er,gpf,gis,ptax,tds,oinc,gross,d124_1,sdN,tiN,hraEx,sdO,salO,hli,gti,n1b,c80,d123,d126,ovia,via,tiO,N:fin(tiN,true),Od:fin(tiO,false)};
 }
 
+const joinShow=()=>{const m=/^(\d{4,})-(\d\d)-(\d\d)$/.exec($('q_join').value);$('joinT').textContent=m?`${m[3]}/${m[2]}/${m[1]}`:'dd/mm/yyyy'};
+$('q_join').addEventListener('input',joinShow);$('q_join').addEventListener('change',joinShow);
 function draw(){
+  joinShow();
   const R=rows();
   R.forEach((x,i)=>{
     const o=S.ov[i]||{};
