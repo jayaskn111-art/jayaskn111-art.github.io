@@ -547,7 +547,6 @@ function writeAll(){for(const id of [...P,...Q,...D])setF(id,S.f[id]);$('pen_gpf
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S,(k,v)=>k==='p_aad'?undefined:v))}catch(e){}}
 // the place only sets the HRA %; the % field stays the single stored value
 $('q_loc').addEventListener('input',e=>{if(e.target.value!=='x'){$('q_hraP').value=e.target.value;if(e.target.value==='0')$('q_hra').value=''}});
-window.claude?.hot?.snapshot?.(()=>S);
 
 document.addEventListener('input',e=>{
   const id=e.target.id||'';const m=id.match(/^t_([bdho])_(\d+)$/);
@@ -786,8 +785,7 @@ function start(data){
   S.v4=S.v5=S.v6=S.v7=S.v8=S.v9=1;S.f=Object.assign({},DEF,S.f);S.ov=S.ov||{};S.pp=S.pp||{};
   writeAll();draw();
 }
-const h=window.claude?.hot;
-if(h&&h.ready)h.ready(start);else start(h?.data??{});
+start({});
 }
 </script>
 </body>
