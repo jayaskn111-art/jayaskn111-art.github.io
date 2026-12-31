@@ -761,11 +761,15 @@ $('mk').onclick=async()=>{
   }catch(e){msg.textContent='पत्रक नहीं बन सका। इंटरनेट जांचकर दोबारा दबाएं।';return}
   if(dl){$('pdf').hidden=false;msg.textContent='PDF सेव हो रही है…';await savePdf();}
   else msg.textContent=(canvases.length>1?'दोनों पेज तैयार हैं। ':'पत्रक तैयार है। ')+'नीचे हर फोटो पर उंगली दबाकर रखें और "इमेज डाउनलोड करें" या "सेव" चुनें। फोटो गैलरी में आ जाएगी; वहीं से प्रिंट करें। PDF चाहिए तो गैलरी में फोटो खोलें, प्रिंट चुनें और "PDF के रूप में सेव करें" चुनें।';
-  $('out').scrollIntoView({behavior:'smooth',block:'start'});
+  (inApp?$('inapp'):$('out')).scrollIntoView({behavior:'smooth',block:'start'});
 };
 $('pdf').onclick=()=>savePdf();
 dl={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;a.rel='noopener';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 $('dk_pdf').onclick=()=>$('mk').click();
+// The message sits far from the fields and the bottom button, so it is also shown just above the bar.
+{const t=document.createElement('div');t.id='toast';t.hidden=true;t.setAttribute('aria-hidden','true');t.style.cssText='position:fixed;left:12px;right:12px;bottom:84px;z-index:60;max-width:620px;margin:0 auto;background:#ffd84d;color:#1a0f1f;border-radius:12px;padding:13px 16px;font-size:16px;font-weight:600;line-height:1.5;box-shadow:0 6px 24px #0009';document.body.append(t);let h;
+t.onclick=()=>{t.hidden=true};
+new MutationObserver(()=>{const x=$('msg').textContent.trim();clearTimeout(h);t.textContent=x;t.hidden=!x;if(x&&!/…$/.test(x))h=setTimeout(()=>{t.hidden=true},12000)}).observe($('msg'),{childList:true,characterData:true,subtree:true})}
 
 
 const inApp=(()=>{const u=navigator.userAgent;if(/FBAN|FBAV|Instagram|; wv\)/.test(u))return true;if(/iPhone|iPad/.test(u))return !/Safari\//.test(u);return /Android/.test(u)&&/Chrome\//.test(u)&&!navigator.share})();
