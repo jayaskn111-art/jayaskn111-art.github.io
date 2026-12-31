@@ -129,18 +129,22 @@ document.querySelector('.st ul').innerHTML=S.map(s=>'<li><a href="https://'+s[1]
 $('wa').href='https://wa.me/?text='+encodeURIComponent('शिक्षक साथियों, आयकर पत्रक, एरियर, वेतन और परीक्षाफल के मुफ्त टूल एक ही जगह:\nhttps://jayaskn111-art.github.io/education-hub/');
 const I=$('inst'),H=$('how'),say=t=>{H.textContent=t;H.hidden=!t},U=navigator.userAgent,LBL=I.textContent;
 if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)I.hidden=true;
-addEventListener('appinstalled',()=>{I.hidden=true;say('ऐप आपके फोन में लग गई। होम स्क्रीन पर Jaydeep Hub देखें।')});
+addEventListener('appinstalled',()=>{I.hidden=true;say('ऐप लग गई। होम स्क्रीन पर न दिखे तो फोन की सभी ऐप्स वाली सूची में Jaydeep Hub खोजें।')});
 const CAME=/[?&]app=1/.test(location.search),AND=/Android/.test(U),BR=(navigator.userAgentData&&navigator.userAgentData.brands||[]).map(b=>b.brand),
 GC=BR.length?BR.includes('Google Chrome'):/Chrome\//.test(U)&&!/; wv\)|FBAN|FBAV|Instagram|WhatsApp|SamsungBrowser|EdgA|OPR|Firefox/.test(U),
-toChrome=()=>{location.href='intent://'+location.host+location.pathname+'?app=1#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end'},
-ask=async()=>{const e=window.jrApp;try{await e.prompt();window.jrApp=null}catch(x){}};
+toChrome=()=>{const L=location.origin+location.pathname+'?app=1';TRY++;
+try{navigator.clipboard.writeText(L).catch(()=>{})}catch(x){}
+say('Chrome खुल रहा है। वहां पेज न दिखे तो ऊपर पते की जगह Paste करके खोलें, लिंक कॉपी हो चुका है।');
+location.href=TRY%2?'intent://'+L.replace(/^https?:\/\//,'')+'#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=com.android.chrome')+';end':'googlechrome://navigate?url='+encodeURIComponent(L)},
+ask=async()=>{const e=window.jrApp;try{const o=await e.prompt()||await e.userChoice;window.jrApp=null;if(o&&o.outcome==='accepted')say('ऐप लग रही है, 1 मिनट रुकें। फिर फोन की सभी ऐप्स वाली सूची में Jaydeep Hub खोजें।')}catch(x){}};
 if(CAME&&!I.hidden)say('अब पेज Chrome में खुल गया है। ऊपर "ऐप डाउनलोड करें" दबाएं।');
+let TRY=0;
 I.onclick=async()=>{say('');
 if(window.jrApp)return ask();
 if(/iPhone|iPad/.test(U))return say('iPhone में: नीचे Share बटन दबाएं, फिर "Add to Home Screen" चुनें।');
 if(AND&&!GC&&!CAME)return toChrome();
 let A=[];try{A=await navigator.getInstalledRelatedApps()}catch(x){}const has=p=>A.some(a=>(a.url||a.id||'').endsWith(p));
-if(has('/education-hub/manifest.webmanifest'))return say('यह ऐप आपके फोन में पहले से लगी है। होम स्क्रीन पर Jaydeep Hub देखें।');
+if(has('/education-hub/manifest.webmanifest'))return say('यह ऐप आपके फोन में पहले से लगी है। फोन की सभी ऐप्स वाली सूची में Jaydeep Hub खोजें।');
 if(has('.io/manifest.webmanifest'))return say('आपके फोन में पहले से "आयकर साथी" ऐप लगी है, इसलिए Chrome इसे सीधे नहीं लगा रहा। उसे हटाकर यह बटन दोबारा दबाएं।');
 I.disabled=true;let n=40;
 while(n>0&&!window.jrApp){I.textContent='ऐप तैयार हो रही है… '+n;await new Promise(r=>setTimeout(r,1000));n--}
