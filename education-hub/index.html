@@ -6,6 +6,7 @@
 <meta property="og:title" content="Jaydeep Raghuwanshi Education Hub"><meta property="og:url" content="https://jayaskn111-art.github.io/education-hub/"><meta property="og:description" content="शिक्षकों के काम के मुफ्त टूल, एक ही जगह।"><meta property="og:image" content="https://jayaskn111-art.github.io/education-hub/icon-512.png">
 <meta name="theme-color" content="#4a2aa8"><link rel="icon" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;600;700&display=swap">
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.jrApp=e;dispatchEvent(new Event("jrready"))})</script>
 <style>
 :root{color-scheme:light;--p:#4a2aa8;--d:#2c1470;--y:#ffce4a;--ink:#1f1438;--soft:#5b4f78;--line:#d9d0ef;--bg:#fff}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
@@ -30,8 +31,8 @@ h1{font-size:clamp(31px,6vw,54px);font-weight:800;margin-top:18px}.top p{margin-
 #how{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;margin-top:12px;max-width:none}
 @media(max-width:700px){header::after{right:-140px;top:40px;width:330px;height:330px}.top{gap:10px}.top p{font-size:16px;line-height:1.45}.act .b{padding:8px 16px}}
 </style>
-<div id="home"><header><div class="w top"><div><div class="br"><img src="icon-192.png" alt="Pro Jaydeep"><span>Jaydeep Raghuwanshi<br>Education Hub</span></div><h1>शिक्षक का काम, मोबाइल पर आसान</h1><p>डिजिटल शिक्षक साथी</p><div class="act"><button class="b" id="inst">ऐप लगाएं</button></div></div>
-<div class="me"><img src="jaydeep.jpg" alt=""><b>जयदीप रघुवंशी</b></div><p id="how" hidden style="grid-column:1/-1">Chrome में ऊपर तीन बिंदी (⋮) दबाएं, फिर "Add to Home screen" या "Install app" चुनें। iPhone पर Safari का Share बटन दबाकर "Add to Home Screen" चुनें।</p></div></header>
+<div id="home"><header><div class="w top"><div><div class="br"><img src="icon-192.png" alt="Pro Jaydeep"><span>Jaydeep Raghuwanshi<br>Education Hub</span></div><h1>शिक्षक का काम, मोबाइल पर आसान</h1><p>डिजिटल शिक्षक साथी</p><div class="act"><button class="b" id="inst">ऐप डाउनलोड करें</button></div></div>
+<div class="me"><img src="jaydeep.jpg" alt=""><b>जयदीप रघुवंशी</b></div><p id="how" role="status" hidden style="grid-column:1/-1"></p></div></header>
 <style>
 .find{position:relative;z-index:2;margin-top:-28px}.find input{min-height:58px;margin:0;border:0;box-shadow:0 4px 18px #2c147040;padding-left:52px}.find svg{position:absolute;left:calc(max(18px,4vw) + 16px);top:17px;width:24px;fill:none;stroke:var(--p);stroke-width:2.5}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:18px 0 6px;padding:3px}.chips button{flex:none;min-height:46px;padding:6px 16px;border:2px solid var(--p);border-radius:12px;background:#fff;color:var(--p);font:700 16px/1.2 Mukta,sans-serif;cursor:pointer}.chips [aria-pressed=true]{background:var(--p);color:#fff}
@@ -126,8 +127,18 @@ $('sh').onclick=()=>{open('https://wa.me/?text='+encodeURIComponent(name(locatio
 const S=[['वेतन पर्ची (IFMIS लॉगिन)','mptreasury.gov.in/IFMS/login.jsp'],['एजुकेशन पोर्टल 3.0','educationportal3.in'],['शिक्षक ERP लॉगिन','sederp.educationportal3.in'],['अतिथि शिक्षक (GFMS)','gfms.educationportal3.in'],['शिक्षा पोर्टल','shikshaportal.mp.gov.in'],['समग्र','samagra.gov.in'],['eHRMS (सेवा पुस्तिका)','hrms.mp.gov.in'],['राज्य शिक्षा केंद्र','www.rskmp.in'],['माध्यमिक शिक्षा मंडल','mpbse.mp.gov.in'],['वित्त विभाग म.प्र.','finance.mp.gov.in'],['UDISE+','udiseplus.gov.in'],['DIKSHA','diksha.gov.in'],['आयकर विभाग','www.incometax.gov.in']];
 document.querySelector('.st ul').innerHTML=S.map(s=>'<li><a href="https://'+s[1]+'" target="_blank" rel="noopener"><b>'+s[0]+'</b><span>'+s[1].split('/')[0].replace(/\./g,'.<wbr>')+'</span></a></li>').join('');
 $('wa').href='https://wa.me/?text='+encodeURIComponent('शिक्षक साथियों, आयकर पत्रक, एरियर, वेतन और परीक्षाफल के मुफ्त टूल एक ही जगह:\nhttps://jayaskn111-art.github.io/education-hub/');
-let ev;const I=$('inst');if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)I.hidden=true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e});addEventListener('appinstalled',()=>I.hidden=true);
-I.onclick=()=>{if(ev){ev.prompt();ev=null}else $('how').hidden=!$('how').hidden};
+const I=$('inst'),H=$('how'),say=t=>{H.textContent=t;H.hidden=!t},U=navigator.userAgent,LBL=I.textContent;
+if(matchMedia('(display-mode:standalone)').matches||navigator.standalone)I.hidden=true;
+addEventListener('appinstalled',()=>{I.hidden=true;say('ऐप आपके फोन में लग गई। होम स्क्रीन पर Jaydeep Hub देखें।')});
+const wait=()=>new Promise(ok=>{if(window.jrApp)return ok(true);const t=setTimeout(()=>ok(false),4000);addEventListener('jrready',()=>{clearTimeout(t);ok(true)},{once:true})});
+I.onclick=async()=>{say('');
+if(/Android/.test(U)&&/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(U)){location.href='intent://'+location.host+location.pathname+'#Intent;scheme=https;package=com.android.chrome;end';return}
+if(/iPhone|iPad/.test(U))return say('iPhone में: नीचे Share बटन दबाएं, फिर "Add to Home Screen" चुनें।');
+I.disabled=true;I.textContent='रुकिए…';const ok=await wait();I.disabled=false;I.textContent=LBL;
+if(ok){const e=window.jrApp;window.jrApp=null;try{await e.prompt()}catch(x){}return}
+let A=[];try{A=await navigator.getInstalledRelatedApps()}catch(x){}const has=p=>A.some(a=>(a.url||a.id||'').endsWith(p));
+if(has('/education-hub/manifest.webmanifest'))say('यह ऐप आपके फोन में पहले से लगी है। होम स्क्रीन पर Jaydeep Hub देखें।');
+else if(has('.io/manifest.webmanifest'))say('आपके फोन में पहले से "आयकर साथी" ऐप लगी है, इसलिए Chrome इसे सीधे नहीं लगा रहा। उसे हटाकर यह बटन दोबारा दबाएं।');
+else say(/Chrome\//.test(U)?'Chrome अभी सीधे ऐप नहीं लगा पाया। पेज को रिफ्रेश करके 1 मिनट बाद बटन फिर दबाएं।':'यह बटन Chrome में काम करता है। इस पेज को Chrome में खोलें।')};
 if(location.hostname.endsWith('github.io')&&'serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>
